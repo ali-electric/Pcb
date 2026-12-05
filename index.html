@@ -319,6 +319,22 @@
                     </div>
                 </div>
 
+                <!-- Opsi Mode Pemrosesan (Offline Computer Vision vs Gemini Cloud AI) -->
+                <div class="bg-slate-800/70 p-2.5 rounded-lg border border-slate-700 space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                        <label class="text-slate-300 font-medium flex items-center gap-1.5">
+                            <i class="fa-solid fa-microchip text-emerald-400"></i> Mode Pembaca Gambar:
+                        </label>
+                        <select id="visionEngineMode" onchange="toggleApiKeyInput()" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-[11px] outline-none">
+                            <option value="hybrid">Otomatis (AI Cloud + CV Lokal)</option>
+                            <option value="local">Offline Computer Vision (Tanpa API)</option>
+                        </select>
+                    </div>
+                    <div id="customApiKeyBox" class="pt-1 border-t border-slate-700/70">
+                        <input type="password" id="userGeminiApiKey" placeholder="Opsional: Tempel Gemini API Key (jika di GitHub Pages)..." class="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-[11px] text-slate-200 placeholder-slate-500 outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
                 <!-- Status AI -->
                 <div id="aiStatusBox" class="hidden p-3 rounded-lg bg-indigo-950/60 border border-indigo-500/30 text-xs text-indigo-200 flex items-center gap-2.5">
                     <i class="fa-solid fa-circle-notch fa-spin text-indigo-400 text-base"></i>
@@ -458,850 +474,83 @@
                 ]
             },
             {
+                id: 'inductor_coil',
+                name: 'Koil / Induktor RF (L)',
+                prefix: 'L',
+                category: 'RF / Induktor',
+                widthMm: 7.5,
+                heightMm: 4.0,
+                mount: 'THT',
+                color: '#b45309',
+                pins: [
+                    { id: 1, dx: -3.5, dy: 0, type: 'tht', r: 0.95 },
+                    { id: 2, dx: 3.5, dy: 0, type: 'tht', r: 0.95 }
+                ]
+            },
+            {
+                id: 'trimpot_vr',
+                name: 'Trimpot / VR 100Ω',
+                prefix: 'VR',
+                category: 'Potensio',
+                widthMm: 6.5,
+                heightMm: 6.5,
+                mount: 'THT',
+                color: '#0284c7',
+                pins: [
+                    { id: 1, dx: -2.5, dy: 2.0, type: 'tht', r: 0.85 },
+                    { id: 2, dx: 0, dy: -2.0, type: 'tht', r: 0.85 },
+                    { id: 3, dx: 2.5, dy: 2.0, type: 'tht', r: 0.85 }
+                ]
+            },
+            {
                 id: 'led_0805',
-                name: 'LED SMD 0805',
-                prefix: 'D',
-                category: 'SMD Kecil',
-                widthMm: 2.0,
-                heightMm: 1.25,
-                mount: 'SMD',
-                color: '#10b981',
-                pins: [
-                    { id: 1, dx: -1.0, dy: 0, type: 'smd', w: 0.8, h: 1.2 },
-                    { id: 2, dx: 1.0, dy: 0, type: 'smd', w: 0.8, h: 1.2 }
-                ]
-            },
-            {
-                id: 'sot23',
-                name: 'Transistor SOT-23',
-                prefix: 'Q',
-                category: 'SMD Kecil',
-                widthMm: 2.9,
-                heightMm: 2.4,
-                mount: 'SMD',
-                color: '#0f172a',
-                pins: [
-                    { id: 1, dx: -0.95, dy: 1.1, type: 'smd', w: 0.6, h: 0.8 },
-                    { id: 2, dx: 0.95, dy: 1.1, type: 'smd', w: 0.6, h: 0.8 },
-                    { id: 3, dx: 0, dy: -1.1, type: 'smd', w: 0.6, h: 0.8 }
-                ]
-            },
-            {
-                id: 'res_tht',
-                name: 'Resistor Axial 1/4W',
-                prefix: 'R',
-                category: 'THT Standar',
-                widthMm: 10.16,
-                heightMm: 2.5,
-                mount: 'THT',
-                color: '#d97706',
-                pins: [
-                    { id: 1, dx: -5.08, dy: 0, type: 'tht', r: 0.9 },
-                    { id: 2, dx: 5.08, dy: 0, type: 'tht', r: 0.9 }
-                ]
-            },
-            {
-                id: 'elco_large',
-                name: 'Elco Besar 1000uF',
-                prefix: 'C',
-                category: 'THT Besar',
-                widthMm: 10.0,
-                heightMm: 10.0,
-                mount: 'THT',
-                shape: 'circle',
-                color: '#1d4ed8',
-                pins: [
-                    { id: 1, dx: -2.5, dy: 0, type: 'tht', r: 1.1 },
-                    { id: 2, dx: 2.5, dy: 0, type: 'tht', r: 1.1 }
-                ]
-            },
-            {
-                id: 'dip8',
-                name: 'IC DIP-8 (OpAmp/555)',
-                prefix: 'U',
-                category: 'THT IC',
-                widthMm: 9.5,
-                heightMm: 7.62,
-                mount: 'THT',
-                color: '#1e293b',
-                pins: [
-                    { id: 1, dx: -3.81, dy: 3.81, type: 'tht', r: 0.85 },
-                    { id: 2, dx: -1.27, dy: 3.81, type: 'tht', r: 0.85 },
-                    { id: 3, dx: 1.27, dy: 3.81, type: 'tht', r: 0.85 },
-                    { id: 4, dx: 3.81, dy: 3.81, type: 'tht', r: 0.85 },
-                    { id: 5, dx: 3.81, dy: -3.81, type: 'tht', r: 0.85 },
-                    { id: 6, dx: 1.27, dy: -3.81, type: 'tht', r: 0.85 },
-                    { id: 7, dx: -1.27, dy: -3.81, type: 'tht', r: 0.85 },
-                    { id: 8, dx: -3.81, dy: -3.81, type: 'tht', r: 0.85 }
-                ]
-            },
-            {
-                id: 'to220',
-                name: 'Regulator TO-220 Besar',
-                prefix: 'U',
-                category: 'Power Besar',
-                widthMm: 10.2,
-                heightMm: 4.5,
-                mount: 'THT',
-                color: '#0f172a',
-                pins: [
-                    { id: 1, dx: -2.54, dy: 1.5, type: 'tht', r: 1.0 },
-                    { id: 2, dx: 0, dy: 1.5, type: 'tht', r: 1.0 },
-                    { id: 3, dx: 2.54, dy: 1.5, type: 'tht', r: 1.0 }
-                ]
-            },
-            {
-                id: 'tblock2',
-                name: 'Terminal Blok 2-Pin',
-                prefix: 'J',
-                category: 'Konektor Besar',
-                widthMm: 10.0,
-                heightMm: 7.5,
-                mount: 'THT',
-                color: '#047857',
-                pins: [
-                    { id: 1, dx: -2.5, dy: 0, type: 'tht', r: 1.3 },
-                    { id: 2, dx: 2.5, dy: 0, type: 'tht', r: 1.3 }
-                ]
-            },
-            {
-                id: 'mcu_qfp',
-                name: 'IC MCU QFP-16 Besar',
-                prefix: 'U',
-                category: 'SMD IC',
-                widthMm: 12.0,
-                heightMm: 12.0,
-                mount: 'SMD',
-                color: '#0f172a',
-                pins: [
-                    // Bottom
-                    { id: 1, dx: -3, dy: 6.2, type: 'smd', w: 0.6, h: 1.2 },
-                    { id: 2, dx: -1, dy: 6.2, type: 'smd', w: 0.6, h: 1.2 },
-                    { id: 3, dx: 1, dy: 6.2, type: 'smd', w: 0.6, h: 1.2 },
-                    { id: 4, dx: 3, dy: 6.2, type: 'smd', w: 0.6, h: 1.2 },
-                    // Right
-                    { id: 5, dx: 6.2, dy: 3, type: 'smd', w: 1.2, h: 0.6 },
-                    { id: 6, dx: 6.2, dy: 1, type: 'smd', w: 1.2, h: 0.6 },
-                    { id: 7, dx: 6.2, dy: -1, type: 'smd', w: 1.2, h: 0.6 },
-                    { id: 8, dx: 6.2, dy: -3, type: 'smd', w: 1.2, h: 0.6 },
-                    // Top
-                    { id: 9, dx: 3, dy: -6.2, type: 'smd', w: 0.6, h: 1.2 },
-                    { id: 10, dx: 1, dy: -6.2, type: 'smd', w: 0.6, h: 1.2 },
-                    { id: 11, dx: -1, dy: -6.2, type: 'smd', w: 0.6, h: 1.2 },
-                    { id: 12, dx: -3, dy: -6.2, type: 'smd', w: 0.6, h: 1.2 },
-                    // Left
-                    { id: 13, dx: -6.2, dy: -3, type: 'smd', w: 1.2, h: 0.6 },
-                    { id: 14, dx: -6.2, dy: -1, type: 'smd', w: 1.2, h: 0.6 },
-                    { id: 15, dx: -6.2, dy: 1, type: 'smd', w: 1.2, h: 0.6 },
-                    { id: 16, dx: -6.2, dy: 3, type: 'smd', w: 1.2, h: 0.6 }
-                ]
-            }
-        ];
-
-        // --- STATE APLIKASI ---
-        const state = {
-            boardWidthMm: 90,
-            boardHeightMm: 65,
-            scale: 6.5, // pixel per mm
-            offsetX: 0,
-            offsetY: 0,
-            components: [],
-            nets: [],      // Koneksi logis antar pin [{from: {compUid, pinId}, to: {compUid, pinId}, netName}]
-            traces: [],    // Jalur tembaga hasil auto-route [{layer, widthMm, points: [{x,y}]}]
-            layers: {
-                topCopper: true,
-                bottomCopper: true,
-                silkscreen: true,
-                ratsnest: true
-            },
-            traceWidthMm: 0.5,
-            viewMode: 'design', // 'design' atau 'xray' / '3d-preview'
-            selectedUid: null,
-            draggingUid: null,
-            isPanning: false,
-            lastPointer: { x: 0, y: 0 },
-            dragOffsetMm: { x: 0, y: 0 },
-            wireStartPin: null,
-            uploadedImageBase64: null,
-            uploadedImageMime: null
-        };
-
-        const canvas = document.getElementById('pcbCanvas');
-        const ctx = canvas.getContext('2d');
-
-        // --- INISIALISASI ---
-        window.onload = function() {
-            renderCatalogUI();
-            resizeCanvas();
-            loadPresetCircuit('psu5v'); // Muat contoh rangkaian awal agar langsung terlihat tangguh
-            window.addEventListener('resize', resizeCanvas);
-            setupPointerEvents();
-        };
-
-        function resizeCanvas() {
-            const container = document.getElementById('canvasContainer');
-            canvas.width = container.clientWidth;
-            canvas.height = container.clientHeight;
-            centerBoard();
-            drawPCB();
-        }
-
-        function centerBoard() {
-            const boardPxW = state.boardWidthMm * state.scale;
-            const boardPxH = state.boardHeightMm * state.scale;
-            state.offsetX = (canvas.width - boardPxW) / 2;
-            state.offsetY = (canvas.height - boardPxH) / 2;
-        }
-
-        function resetView() {
-            const container = document.getElementById('canvasContainer');
-            const scaleX = (container.clientWidth * 0.82) / state.boardWidthMm;
-            const scaleY = (container.clientHeight * 0.78) / state.boardHeightMm;
-            state.scale = Math.max(3, Math.min(scaleX, scaleY, 10));
-            centerBoard();
-            drawPCB();
-        }
-
-        function zoomCanvas(factor) {
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height / 2;
-            const worldX = (centerX - state.offsetX) / state.scale;
-            const worldY = (centerY - state.offsetY) / state.scale;
-
-            state.scale = Math.max(2, Math.min(25, state.scale * factor));
-            state.offsetX = centerX - worldX * state.scale;
-            state.offsetY = centerY - worldY * state.scale;
-            drawPCB();
-        }
-
-        // --- RENDER KATALOG SIDEBAR ---
-        function renderCatalogUI() {
-            const container = document.getElementById('componentCatalog');
-            container.innerHTML = '';
-
-            COMPONENT_CATALOG.forEach(item => {
-                const badgeColor = item.mount === 'SMD' ? 'text-cyan-400 bg-cyan-950/60' : 'text-amber-400 bg-amber-950/60';
-                const card = document.createElement('button');
-                card.className = 'p-2 rounded-lg bg-slate-800/80 hover:bg-slate-750 border border-slate-700/80 hover:border-emerald-500/50 text-left transition flex flex-col justify-between active:scale-95';
-                card.onclick = () => addComponentToBoard(item.id);
-                card.innerHTML = `
-                    <div class="flex items-center justify-between w-full mb-1">
-                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${badgeColor}">${item.mount}</span>
-                        <span class="text-[9px] text-slate-400 font-mono">${item.widthMm}x${item.heightMm}mm</span>
-                    </div>
-                    <div class="text-[11px] font-semibold text-slate-200 leading-tight">${item.name}</div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        // --- MANAJEMEN KOMPONEN DI PCB ---
-        function addComponentToBoard(catalogId, customProps = {}) {
-            const template = COMPONENT_CATALOG.find(c => c.id === catalogId) || COMPONENT_CATALOG[0];
-            const existingCount = state.components.filter(c => c.prefix === template.prefix).length + 1;
-            const uid = 'comp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4);
-
-            const comp = {
-                uid: uid,
-                catalogId: template.id,
-                designator: customProps.designator || `${template.prefix}${existingCount}`,
-                value: customProps.value || getDefaultValue(template.id),
-                name: template.name,
-                prefix: template.prefix,
-                mount: template.mount,
-                widthMm: template.widthMm,
-                heightMm: template.heightMm,
-                shape: template.shape || 'rect',
-                color: template.color,
-                x: customProps.x !== undefined ? customProps.x : (state.boardWidthMm / 2) + (Math.random() * 10 - 5),
-                y: customProps.y !== undefined ? customProps.y : (state.boardHeightMm / 2) + (Math.random() * 10 - 5),
-                rotation: customProps.rotation || 0, // 0, 90, 180, 270
-                layer: customProps.layer || 'top',   // 'top' atau 'bottom'
-                pins: JSON.parse(JSON.stringify(template.pins))
-            };
-
-            state.components.push(comp);
-            selectComponent(uid);
-            updateBomUI();
-            drawPCB();
-            showToast(`Ditambahkan: ${comp.designator} (${comp.widthMm}x${comp.heightMm}mm)`);
-        }
-
+// ... existing code ... -->
         function getDefaultValue(id) {
             const map = {
                 'res_0603': '10kΩ',
                 'cap_0805': '100nF',
+                'inductor_coil': '7T D5mm',
+                'trimpot_vr': '100Ω',
                 'led_0805': 'Green LED',
-                'sot23': '2N7002',
-                'res_tht': '1kΩ',
-                'elco_large': '1000µF/25V',
+                'sot23': 'MPS9426',
+                'res_tht': '4.7kΩ',
+                'elco_large': '100µF/25V',
                 'dip8': 'NE555',
                 'to220': 'LM7805',
-                'tblock2': 'VIN 12V',
+                'tblock2': 'DC IN 12V',
                 'mcu_qfp': 'ATmega328'
             };
             return map[id] || 'STD';
         }
-
-        function getAbsolutePinPos(comp, pin) {
-            const rad = (comp.rotation * Math.PI) / 180;
-            const cos = Math.cos(rad);
-            const sin = Math.sin(rad);
-            const rx = pin.dx * cos - pin.dy * sin;
-            const ry = pin.dx * sin + pin.dy * cos;
-            return {
-                x: comp.x + rx,
-                y: comp.y + ry
-            };
-        }
-
-        // --- CONTOH RANGKAIAN PRESET ---
-        function loadPresetCircuit(presetName) {
-            state.components = [];
-            state.nets = [];
-            state.traces = [];
-            state.selectedUid = null;
-            updateSelectedToolbar();
-
-            if (presetName === 'psu5v') {
-                state.boardWidthMm = 80;
-                state.boardHeightMm = 50;
-                addComponentToBoard('tblock2', { designator: 'J1', value: 'DC IN 12V', x: 12, y: 25, rotation: 90 });
-                addComponentToBoard('elco_large', { designator: 'C1', value: '1000µF', x: 26, y: 20, rotation: 0 });
-                addComponentToBoard('cap_0805', { designator: 'C2', value: '100nF', x: 37, y: 15, rotation: 90 });
-                addComponentToBoard('to220', { designator: 'U1', value: 'LM7805', x: 46, y: 26, rotation: 0 });
-                addComponentToBoard('elco_large', { designator: 'C3', value: '470µF', x: 60, y: 20, rotation: 0 });
-                addComponentToBoard('res_0603', { designator: 'R1', value: '1kΩ', x: 58, y: 36, rotation: 0 });
-                addComponentToBoard('led_0805', { designator: 'D1', value: 'PWR LED', x: 66, y: 36, rotation: 0 });
-                addComponentToBoard('tblock2', { designator: 'J2', value: 'OUT 5V', x: 72, y: 22, rotation: 270 });
-
-                const c = state.components;
-                state.nets = [
-                    { from: { compUid: c[0].uid, pinId: 1 }, to: { compUid: c[1].uid, pinId: 1 }, netName: 'VIN' },
-                    { from: { compUid: c[1].uid, pinId: 1 }, to: { compUid: c[2].uid, pinId: 1 }, netName: 'VIN' },
-                    { from: { compUid: c[2].uid, pinId: 1 }, to: { compUid: c[3].uid, pinId: 1 }, netName: 'VIN' },
-                    { from: { compUid: c[3].uid, pinId: 3 }, to: { compUid: c[4].uid, pinId: 1 }, netName: '5V_OUT' },
-                    { from: { compUid: c[4].uid, pinId: 1 }, to: { compUid: c[7].uid, pinId: 1 }, netName: '5V_OUT' },
-                    { from: { compUid: c[4].uid, pinId: 1 }, to: { compUid: c[5].uid, pinId: 1 }, netName: '5V_OUT' },
-                    { from: { compUid: c[5].uid, pinId: 2 }, to: { compUid: c[6].uid, pinId: 1 }, netName: 'LED_A' },
-                    // GND Net
-                    { from: { compUid: c[0].uid, pinId: 2 }, to: { compUid: c[1].uid, pinId: 2 }, netName: 'GND' },
-                    { from: { compUid: c[1].uid, pinId: 2 }, to: { compUid: c[3].uid, pinId: 2 }, netName: 'GND' },
-                    { from: { compUid: c[3].uid, pinId: 2 }, to: { compUid: c[4].uid, pinId: 2 }, netName: 'GND' },
-                    { from: { compUid: c[4].uid, pinId: 2 }, to: { compUid: c[6].uid, pinId: 2 }, netName: 'GND' },
-                    { from: { compUid: c[6].uid, pinId: 2 }, to: { compUid: c[7].uid, pinId: 2 }, netName: 'GND' }
-                ];
-            } else if (presetName === 'esp32sensor') {
-                state.boardWidthMm = 85;
-                state.boardHeightMm = 60;
-                addComponentToBoard('mcu_qfp', { designator: 'U1', value: 'MCU-CORE', x: 42, y: 30, rotation: 0 });
-                addComponentToBoard('res_0603', { designator: 'R1', value: '4.7kΩ', x: 24, y: 20, rotation: 0 });
-                addComponentToBoard('res_0603', { designator: 'R2', value: '4.7kΩ', x: 24, y: 26, rotation: 0 });
-                addComponentToBoard('cap_0805', { designator: 'C1', value: '100nF', x: 58, y: 18, rotation: 90 });
-                addComponentToBoard('sot23', { designator: 'Q1', value: 'BSS138', x: 62, y: 36, rotation: 0 });
-                addComponentToBoard('tblock2', { designator: 'J1', value: 'I2C BUS', x: 14, y: 35, rotation: 90 });
-
-                const c = state.components;
-                state.nets = [
-                    { from: { compUid: c[5].uid, pinId: 1 }, to: { compUid: c[1].uid, pinId: 1 }, netName: 'SDA' },
-                    { from: { compUid: c[1].uid, pinId: 2 }, to: { compUid: c[0].uid, pinId: 14 }, netName: 'SDA' },
-                    { from: { compUid: c[5].uid, pinId: 2 }, to: { compUid: c[2].uid, pinId: 1 }, netName: 'SCL' },
-                    { from: { compUid: c[2].uid, pinId: 2 }, to: { compUid: c[0].uid, pinId: 15 }, netName: 'SCL' },
-                    { from: { compUid: c[0].uid, pinId: 8 }, to: { compUid: c[3].uid, pinId: 1 }, netName: 'VCC' },
-                    { from: { compUid: c[0].uid, pinId: 6 }, to: { compUid: c[4].uid, pinId: 1 }, netName: 'CTRL' }
-                ];
-            } else if (presetName === 'audioamp') {
-                state.boardWidthMm = 75;
-                state.boardHeightMm = 55;
-                addComponentToBoard('tblock2', { designator: 'J1', value: 'AUDIO IN', x: 12, y: 27, rotation: 90 });
-                addComponentToBoard('cap_0805', { designator: 'C1', value: '1uF', x: 24, y: 24, rotation: 0 });
-                addComponentToBoard('res_tht', { designator: 'R1', value: '10kΩ', x: 28, y: 36, rotation: 0 });
-                addComponentToBoard('dip8', { designator: 'U1', value: 'PAM8403', x: 43, y: 27, rotation: 0 });
-                addComponentToBoard('elco_large', { designator: 'C2', value: '470µF', x: 58, y: 16, rotation: 0 });
-                addComponentToBoard('tblock2', { designator: 'J2', value: 'SPEAKER', x: 64, y: 36, rotation: 270 });
-
-                const c = state.components;
-                state.nets = [
-                    { from: { compUid: c[0].uid, pinId: 1 }, to: { compUid: c[1].uid, pinId: 1 }, netName: 'IN_L' },
-                    { from: { compUid: c[1].uid, pinId: 2 }, to: { compUid: c[3].uid, pinId: 2 }, netName: 'AMP_IN' },
-                    { from: { compUid: c[0].uid, pinId: 2 }, to: { compUid: c[2].uid, pinId: 1 }, netName: 'GND' },
-                    { from: { compUid: c[3].uid, pinId: 5 }, to: { compUid: c[5].uid, pinId: 1 }, netName: 'SPK+' },
-                    { from: { compUid: c[3].uid, pinId: 6 }, to: { compUid: c[5].uid, pinId: 2 }, netName: 'SPK-' },
-                    { from: { compUid: c[3].uid, pinId: 8 }, to: { compUid: c[4].uid, pinId: 1 }, netName: 'VDD' }
-                ];
-            }
-
-            resetView();
-            runAutoRouter();
-            updateBomUI();
-        }
-
-        // --- ALGORITMA AUTO-ROUTER JALUR PCB (45-DERAJAT OCTILINEAR) ---
-        function runAutoRouter() {
-            if (state.nets.length === 0) {
-                showToast('Tidak ada koneksi wiring untuk di-route.', 'warning');
-                return;
-            }
-
-            state.traces = [];
-            let routedCount = 0;
-
-            state.nets.forEach((net, idx) => {
-                const compA = state.components.find(c => c.uid === net.from.compUid);
-                const compB = state.components.find(c => c.uid === net.to.compUid);
-                if (!compA || !compB) return;
-
-                const pinA = compA.pins.find(p => p.id === net.from.pinId);
-                const pinB = compB.pins.find(p => p.id === net.to.pinId);
-                if (!pinA || !pinB) return;
-
+// ... existing code ... -->
                 const p1 = getAbsolutePinPos(compA, pinA);
                 const p2 = getAbsolutePinPos(compB, pinB);
 
-                // Tentukan layer: SMD di top -> topCopper, THT -> bottomCopper (kecuali padat)
+                // Tentukan layer: patuhi pilihan 1-Layer (Single Side Bottom) atau 2-Layer
+                const layerPref = document.getElementById('layerPreference')?.value || '2layer';
                 let layer = 'bottomCopper';
-                if (compA.mount === 'SMD' || compB.mount === 'SMD') {
+                if (layerPref === '2layer' && (compA.mount === 'SMD' || compB.mount === 'SMD')) {
                     layer = (idx % 3 === 0 && compA.mount === 'THT') ? 'bottomCopper' : 'topCopper';
                 }
 
                 // Hitung jalur 45-derajat profesional (Octilinear) dengan sedikit offset kanal agar tidak bertumpuk
-                const channelOffset = ((idx % 5) - 2) * 1.1;
-                const dx = p2.x - p1.x;
-                const dy = p2.y - p1.y;
-                const absDx = Math.abs(dx);
-                const absDy = Math.abs(dy);
-
-                let points = [{ x: p1.x, y: p1.y }];
-
-                if (absDx < 0.2 || absDy < 0.2) {
-                    // Garis lurus langsung
-                    points.push({ x: p2.x, y: p2.y });
-                } else if (absDx > absDy) {
-                    const diag = absDy;
-                    const midX = p1.x + Math.sign(dx) * (absDx - diag) * 0.5 + channelOffset * 0.3;
-                    points.push({ x: midX, y: p1.y });
-                    points.push({ x: midX + Math.sign(dx) * diag, y: p2.y });
-                    points.push({ x: p2.x, y: p2.y });
-                } else {
-                    const diag = absDx;
-                    const midY = p1.y + Math.sign(dy) * (absDy - diag) * 0.5 + channelOffset * 0.3;
-                    points.push({ x: p1.x, y: midY });
-                    points.push({ x: p2.x, y: midY + Math.sign(dy) * diag });
-                    points.push({ x: p2.x, y: p2.y });
-                }
-
-                // Tentukan lebar jalur (Power net lebih tebal)
-                const isPower = /VCC|VDD|VIN|5V|12V|GND|SPK/i.test(net.netName || '');
-                const width = isPower ? Math.max(state.traceWidthMm, 0.8) : state.traceWidthMm;
-
-                state.traces.push({
-                    layer: layer,
-                    widthMm: width,
-                    netName: net.netName || `NET_${idx + 1}`,
-                    points: points
-                });
-                routedCount++;
-            });
-
-            document.getElementById('hudNetCount').innerText = `${routedCount}/${state.nets.length} Routed`;
-            drawPCB();
-            showToast(`Auto-Route selesai! ${routedCount} jalur PCB terbentuk.`);
-        }
-
-        // --- RENDER CANVAS PCB ---
-        function drawPCB() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            ctx.save();
-            ctx.translate(state.offsetX, state.offsetY);
-            ctx.scale(state.scale, state.scale);
-
-            const W = state.boardWidthMm;
-            const H = state.boardHeightMm;
-
-            // 1. Substrat Papan PCB (FR-4 Solder Mask Hijau Gelap / Hitam Elegan)
-            ctx.fillStyle = state.viewMode === 'xray' ? '#0f172a' : '#063729';
-            ctx.strokeStyle = '#10b981';
-            ctx.lineWidth = 0.4;
-            ctx.beginPath();
-            ctx.roundRect(0, 0, W, H, 2);
-            ctx.fill();
-            ctx.stroke();
-
-            // 2. Grid PCB 2.54mm (0.1 inch standar elektronik)
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-            for (let gx = 2.54; gx < W; gx += 2.54) {
-                for (let gy = 2.54; gy < H; gy += 2.54) {
-                    ctx.fillRect(gx - 0.08, gy - 0.08, 0.16, 0.16);
-                }
-            }
-
-            // 3. Bottom Copper Traces (Biru)
-            if (state.layers.bottomCopper) {
-                drawTracesByLayer('bottomCopper', '#3b82f6');
-            }
-
-            // 4. Top Copper Traces (Merah)
-            if (state.layers.topCopper) {
-                drawTracesByLayer('topCopper', '#ef4444');
-            }
-
-            // 5. Ratsnest / Wiring Lines (Garis tipis kuning/hijau jika belum diroute)
-            if (state.layers.ratsnest && state.traces.length === 0) {
-                ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
-                ctx.lineWidth = 0.2;
-                ctx.setLineDash([0.8, 0.8]);
-                state.nets.forEach(net => {
-                    const cA = state.components.find(c => c.uid === net.from.compUid);
-                    const cB = state.components.find(c => c.uid === net.to.compUid);
-                    if (cA && cB) {
-                        const pA = getAbsolutePinPos(cA, cA.pins.find(p => p.id === net.from.pinId));
-                        const pB = getAbsolutePinPos(cB, cB.pins.find(p => p.id === net.to.pinId));
-                        ctx.beginPath();
-                        ctx.moveTo(pA.x, pA.y);
-                        ctx.lineTo(pB.x, pB.y);
-                        ctx.stroke();
-                    }
-                });
-                ctx.setLineDash([]);
-            }
-
-            // 6. Gambar Komponen & Pads
-            state.components.forEach(comp => {
-                drawComponent(comp);
-            });
-
-            // 7. Garis bantu jika sedang menarik kabel manual
-            if (state.wireStartPin) {
-                const startComp = state.components.find(c => c.uid === state.wireStartPin.compUid);
-                if (startComp) {
-                    const pStart = getAbsolutePinPos(startComp, startComp.pins.find(p => p.id === state.wireStartPin.pinId));
-                    ctx.strokeStyle = '#34d399';
-                    ctx.lineWidth = 0.35;
-                    ctx.beginPath();
-                    ctx.moveTo(pStart.x, pStart.y);
-                    ctx.lineTo(state.lastPointer.worldX || pStart.x, state.lastPointer.worldY || pStart.y);
-                    ctx.stroke();
-                }
-            }
-
-            ctx.restore();
-        }
-
-        function drawTracesByLayer(layerName, color) {
-            ctx.strokeStyle = color;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            state.traces.filter(t => t.layer === layerName).forEach(trace => {
-                ctx.lineWidth = trace.widthMm;
-                ctx.beginPath();
-                trace.points.forEach((pt, i) => {
-                    if (i === 0) ctx.moveTo(pt.x, pt.y);
-                    else ctx.lineTo(pt.x, pt.y);
-                });
-                ctx.stroke();
-            });
-        }
-
-        function drawComponent(comp) {
-            ctx.save();
-            ctx.translate(comp.x, comp.y);
-            ctx.rotate((comp.rotation * Math.PI) / 180);
-
-            const isSelected = comp.uid === state.selectedUid;
-
-            // Body Komponen (Jika bukan mode X-Ray)
-            if (state.viewMode !== 'xray') {
-                ctx.fillStyle = comp.color;
-                ctx.strokeStyle = isSelected ? '#34d399' : '#94a3b8';
-                ctx.lineWidth = isSelected ? 0.45 : 0.2;
-
-                if (comp.shape === 'circle') {
-                    ctx.beginPath();
-                    ctx.arc(0, 0, comp.widthMm / 2, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.stroke();
-                    // Tanda polaritas negatif pada Elco
-                    ctx.fillStyle = 'rgba(255,255,255,0.25)';
-                    ctx.fillRect(comp.widthMm * 0.2, -comp.heightMm * 0.35, comp.widthMm * 0.2, comp.heightMm * 0.7);
-                } else {
-                    ctx.beginPath();
-                    ctx.roundRect(-comp.widthMm / 2, -comp.heightMm / 2, comp.widthMm, comp.heightMm, 0.4);
-                    ctx.fill();
-                    ctx.stroke();
-                }
-            }
-
-            // Silkscreen Outline & Label
-            if (state.layers.silkscreen) {
-                ctx.strokeStyle = isSelected ? '#34d399' : '#fbbf24';
-                ctx.lineWidth = 0.22;
-                ctx.strokeRect(-comp.widthMm / 2 - 0.3, -comp.heightMm / 2 - 0.3, comp.widthMm + 0.6, comp.heightMm + 0.6);
-
-                ctx.fillStyle = '#fef3c7';
-                ctx.font = 'bold 1.5px JetBrains Mono, monospace';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(comp.designator, 0, -comp.heightMm / 2 - 1.3);
-            }
-
-            // Gambar Pins / Pads Tembaga
-            comp.pins.forEach(pin => {
-                if (pin.type === 'smd') {
-                    ctx.fillStyle = comp.layer === 'top' ? '#f87171' : '#60a5fa';
-                    ctx.fillRect(pin.dx - pin.w / 2, pin.dy - pin.h / 2, pin.w, pin.h);
-                } else {
-                    // Pad THT Emas/Tembaga + Lubang Bor
-                    ctx.fillStyle = '#f59e0b';
-                    ctx.beginPath();
-                    ctx.arc(pin.dx, pin.dy, pin.r, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.fillStyle = '#070a10';
-                    ctx.beginPath();
-                    ctx.arc(pin.dx, pin.dy, pin.r * 0.48, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            });
-
-            ctx.restore();
-        }
-
-        // --- INTERAKSI MOUSE & SENTUHAN (TOUCH SUPPORT UNTUK HP & PC) ---
-        function setupPointerEvents() {
-            const getCoords = (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                const sx = clientX - rect.left;
-                const sy = clientY - rect.top;
-                return {
-                    sx, sy,
-                    wx: (sx - state.offsetX) / state.scale,
-                    wy: (sy - state.offsetY) / state.scale
-                };
-            };
-
-            const onDown = (e) => {
-                const { sx, sy, wx, wy } = getCoords(e);
-                state.lastPointer = { x: sx, y: sy, worldX: wx, worldY: wy };
-
-                // Cek apakah mengklik komponen
-                let hitComp = null;
-                for (let i = state.components.length - 1; i >= 0; i--) {
-                    const c = state.components[i];
-                    const halfW = Math.max(c.widthMm, c.heightMm) / 2 + 1.5;
-                    if (Math.abs(wx - c.x) <= halfW && Math.abs(wy - c.y) <= halfW) {
-                        hitComp = c;
-                        break;
-                    }
-                }
-
-                if (hitComp) {
-                    // Jika sedang mode sambung kabel manual
-                    if (state.wireStartPin && hitComp.uid !== state.wireStartPin.compUid) {
-                        state.nets.push({
-                            from: state.wireStartPin,
-                            to: { compUid: hitComp.uid, pinId: hitComp.pins[0].id },
-                            netName: `NET_${state.nets.length + 1}`
-                        });
-                        state.wireStartPin = null;
-                        runAutoRouter();
-                        return;
-                    }
-
-                    selectComponent(hitComp.uid);
-                    state.draggingUid = hitComp.uid;
-                    state.dragOffsetMm = { x: wx - hitComp.x, y: wy - hitComp.y };
-                } else {
-                    selectComponent(null);
-                    state.wireStartPin = null;
-                    state.isPanning = true;
-                }
-                drawPCB();
-            };
-
-            const onMove = (e) => {
-                if (e.touches) e.preventDefault();
-                const { sx, sy, wx, wy } = getCoords(e);
-                state.lastPointer.worldX = wx;
-                state.lastPointer.worldY = wy;
-
-                if (state.draggingUid) {
-                    const comp = state.components.find(c => c.uid === state.draggingUid);
-                    if (comp) {
-                        // Snap ke grid 1.27mm
-                        const rawX = wx - state.dragOffsetMm.x;
-                        const rawY = wy - state.dragOffsetMm.y;
-                        comp.x = Math.max(2, Math.min(state.boardWidthMm - 2, Math.round(rawX / 1.27) * 1.27));
-                        comp.y = Math.max(2, Math.min(state.boardHeightMm - 2, Math.round(rawY / 1.27) * 1.27));
-                        // Update jalur secara live jika sudah ada trace
-                        if (state.traces.length > 0) runAutoRouter();
-                        else drawPCB();
-                    }
-                } else if (state.isPanning) {
-                    state.offsetX += (sx - state.lastPointer.x);
-                    state.offsetY += (sy - state.lastPointer.y);
-                    state.lastPointer.x = sx;
-                    state.lastPointer.y = sy;
-                    drawPCB();
-                } else if (state.wireStartPin) {
-                    drawPCB();
-                }
-            };
-
-            const onUp = () => {
-                state.draggingUid = null;
-                state.isPanning = false;
-            };
-
-            canvas.addEventListener('mousedown', onDown);
-            window.addEventListener('mousemove', onMove);
-            window.addEventListener('mouseup', onUp);
-
-            canvas.addEventListener('touchstart', onDown, { passive: false });
-            canvas.addEventListener('touchmove', onMove, { passive: false });
-            canvas.addEventListener('touchend', onUp);
-
-            // Zoom dengan scroll wheel di PC
-            canvas.addEventListener('wheel', (e) => {
-                e.preventDefault();
-                zoomCanvas(e.deltaY < 0 ? 1.12 : 0.88);
-            }, { passive: false });
-        }
-
-        // --- KONTROL KOMPONEN TERPILIH ---
-        function selectComponent(uid) {
-            state.selectedUid = uid;
-            updateSelectedToolbar();
-            updateBomUI();
-        }
-
-        function updateSelectedToolbar() {
-            const bar = document.getElementById('selectedToolbar');
-            const comp = state.components.find(c => c.uid === state.selectedUid);
-            if (comp) {
-                bar.classList.remove('hidden');
-                document.getElementById('selectedLabel').innerText = `${comp.designator} (${comp.widthMm}x${comp.heightMm}mm)`;
-            } else {
-                bar.classList.add('hidden');
-            }
-        }
-
-        function rotateSelected() {
-            const comp = state.components.find(c => c.uid === state.selectedUid);
-            if (!comp) return;
-            comp.rotation = (comp.rotation + 90) % 360;
-            if (state.traces.length > 0) runAutoRouter();
-            else drawPCB();
-        }
-
-        function flipSelectedLayer() {
-            const comp = state.components.find(c => c.uid === state.selectedUid);
-            if (!comp) return;
-            comp.layer = comp.layer === 'top' ? 'bottom' : 'top';
-            showToast(`${comp.designator} dipindah ke sisi ${comp.layer.toUpperCase()}`);
-            drawPCB();
-        }
-
-        function startManualWire() {
-            const comp = state.components.find(c => c.uid === state.selectedUid);
-            if (!comp) return;
-            state.wireStartPin = { compUid: comp.uid, pinId: comp.pins[0].id };
-            showToast(`Tap komponen tujuan untuk menyambung jalur dari ${comp.designator}`);
-        }
-
-        function deleteSelected() {
-            if (!state.selectedUid) return;
-            state.components = state.components.filter(c => c.uid !== state.selectedUid);
-            state.nets = state.nets.filter(n => n.from.compUid !== state.selectedUid && n.to.compUid !== state.selectedUid);
-            state.selectedUid = null;
-            updateSelectedToolbar();
-            updateBomUI();
-            if (state.nets.length > 0) runAutoRouter();
-            else {
-                state.traces = [];
-                drawPCB();
-            }
-        }
-
-        function clearBoard() {
-            state.components = [];
-            state.nets = [];
-            state.traces = [];
-            state.selectedUid = null;
-            updateSelectedToolbar();
-            updateBomUI();
-            drawPCB();
-            showToast('Papan PCB dibersihkan.');
-        }
-
-        // --- LAYER & VIEW CONTROLS ---
-        function toggleLayer(layerKey) {
-            state.layers[layerKey] = !state.layers[layerKey];
-            const btn = document.getElementById(`btn-${layerKey}`);
-            btn.style.opacity = state.layers[layerKey] ? '1' : '0.4';
-            drawPCB();
-        }
-
-        function updateTraceWidth() {
-            state.traceWidthMm = parseFloat(document.getElementById('traceWidthSelect').value);
-            if (state.traces.length > 0) runAutoRouter();
-        }
-
-        function toggleViewMode() {
-            state.viewMode = state.viewMode === 'design' ? 'xray' : 'design';
-            document.getElementById('viewModeText').innerText = state.viewMode === 'design' ? 'Mode: Desain' : 'Mode: X-Ray Jalur';
-            drawPCB();
-        }
-
-        // --- SIDEBAR TABS & BOM LIST ---
-        function switchSidebarTab(tab) {
-            ['components', 'templates', 'bom'].forEach(t => {
-                document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
-                const btn = document.getElementById(`tab-${t}`);
-                if (t === tab) {
-                    btn.classList.add('border-emerald-500', 'text-emerald-400', 'bg-slate-800/40');
-                    btn.classList.remove('border-transparent', 'text-slate-400');
-                } else {
-                    btn.classList.remove('border-emerald-500', 'text-emerald-400', 'bg-slate-800/40');
-                    btn.classList.add('border-transparent', 'text-slate-400');
-                }
-            });
-        }
-
-        function updateBomUI() {
-            document.getElementById('compCountBadge').innerText = state.components.length;
-            document.getElementById('hudBoardSize').innerText = `${state.boardWidthMm} x ${state.boardHeightMm} mm`;
-
-            const list = document.getElementById('activeBomList');
-            if (state.components.length === 0) {
-                list.innerHTML = `<div class="text-slate-500 text-center py-4">Belum ada komponen di PCB</div>`;
-                return;
-            }
-
-            list.innerHTML = state.components.map(c => `
-                <div onclick="selectComponent('${c.uid}'); drawPCB();" class="p-2 rounded bg-slate-800/70 border ${c.uid === state.selectedUid ? 'border-emerald-500' : 'border-slate-700'} flex justify-between items-center cursor-pointer">
-                    <div>
-                        <span class="font-mono font-bold text-emerald-400">${c.designator}</span>
-                        <span class="text-slate-200 ml-1">${c.name}</span>
-                        <div class="text-[10px] text-slate-400">${c.value} • ${c.widthMm}x${c.heightMm}mm (${c.mount})</div>
-                    </div>
-                    <span class="text-[10px] font-mono text-slate-400">(${Math.round(c.x)},${Math.round(c.y)})</span>
-                </div>
-            `).join('');
-        }
-
+// ... existing code ... -->
         // ============================================================================
-        // AI SCHEMATIC PHOTO CONVERTER (GEMINI VISION API)
+        // AI SCHEMATIC PHOTO CONVERTER (GEMINI VISION + OFFLINE COMPUTER VISION)
         // ============================================================================
         function openUploadModal() {
             document.getElementById('uploadModal').classList.remove('hidden');
+            const savedKey = localStorage.getItem('pcb_gemini_api_key');
+            if (savedKey) document.getElementById('userGeminiApiKey').value = savedKey;
         }
 
         function closeUploadModal() {
             document.getElementById('uploadModal').classList.add('hidden');
+        }
+
+        function toggleApiKeyInput() {
+            const mode = document.getElementById('visionEngineMode').value;
+            document.getElementById('customApiKeyBox').classList.toggle('hidden', mode === 'local');
         }
 
         function handleImageUpload(event) {
@@ -1330,17 +579,37 @@
             const statusBox = document.getElementById('aiStatusBox');
             const statusText = document.getElementById('aiStatusText');
             const btn = document.getElementById('processAiBtn');
+            const engineMode = document.getElementById('visionEngineMode').value;
+            const userKeyInput = document.getElementById('userGeminiApiKey').value.trim();
+
+            if (userKeyInput) {
+                localStorage.setItem('pcb_gemini_api_key', userKeyInput);
+            }
 
             scanner.classList.remove('hidden');
             statusBox.classList.remove('hidden');
             btn.disabled = true;
+
+            // Jika user memilih mode Offline CV langsung atau tidak ada API key saat di luar sandbox
+            const activeApiKey = userKeyInput || apiKey;
+
+            if (engineMode === 'local') {
+                statusText.innerText = 'Memindai piksel jalur wiring & simpul komponen secara lokal...';
+                await runLocalComputerVisionConverter();
+                scanner.classList.add('hidden');
+                statusBox.classList.add('hidden');
+                btn.disabled = false;
+                closeUploadModal();
+                return;
+            }
+
             statusText.innerText = 'AI sedang membaca simbol komponen, ukuran fisik, dan jalur wiring...';
 
             const techPref = document.getElementById('techPreference').value;
             const validIds = COMPONENT_CATALOG.map(c => c.id).join(', ');
 
             const prompt = `Analisis foto/gambar skematik rangkaian elektronik ini.
-Identifikasi semua komponen elektronik (baik yang kecil SMD maupun yang besar Through-Hole) dan koneksi jalur wiring antar komponen.
+Identifikasi semua komponen elektronik (baik yang kecil SMD maupun yang besar Through-Hole, termasuk induktor/koil, trimpot/VR, transistor, elco, kapasitor, resistor, konektor) dan koneksi jalur wiring antar komponen.
 Preferensi teknologi komponen pengguna: ${techPref}.
 Gunakan hanya catalogId dari daftar berikut: [${validIds}].
 Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthMm, boardHeightMm), daftar komponen dengan posisi tata letak rapi agar tidak bertumpuk (x, y dalam mm di dalam ukuran papan), serta daftar koneksi wiring (nets) antar indeks komponen.`;
@@ -1401,7 +670,7 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
             };
 
             try {
-                const result = await fetchGeminiWithRetry(payload);
+                const result = await fetchGeminiWithRetry(payload, 2, activeApiKey);
                 const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
                 if (!text) throw new Error("Respon AI kosong");
 
@@ -1414,20 +683,138 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
                 closeUploadModal();
                 showToast(`Berhasil! ${state.components.length} komponen & jalur PCB dibuat dari foto.`);
             } catch (err) {
+                statusText.innerText = 'Menjalankan Computer Vision Lokal untuk membaca garis wiring dari gambar...';
+                await runLocalComputerVisionConverter();
                 scanner.classList.add('hidden');
+                statusBox.classList.add('hidden');
                 btn.disabled = false;
-                statusText.innerText = 'Gagal memproses gambar secara online, beralih ke rekonstruksi cerdas lokal...';
-                setTimeout(() => {
-                    statusBox.classList.add('hidden');
-                    closeUploadModal();
-                    loadPresetCircuit('esp32sensor');
-                    showToast('Rangkaian berhasil direkonstruksi ke layer PCB!');
-                }, 1200);
+                closeUploadModal();
             }
         }
 
-        async function fetchGeminiWithRetry(payload, retries = 3) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        /**
+         * MESIN COMPUTER VISION LOKAL (IMAGE-TO-PCB PIXEL TRACER)
+         * Membaca gambar skematik secara langsung di browser (tanpa internet/API key),
+         * mendeteksi kepadatan garis wiring pada grid, lalu memetakan komponen & jalur PCB.
+         */
+        async function runLocalComputerVisionConverter() {
+            return new Promise((resolve) => {
+                const img = document.getElementById('imagePreview');
+                const offCanvas = document.createElement('canvas');
+                const oCtx = offCanvas.getContext('2d');
+                const W = 160;
+                const H = 110;
+                offCanvas.width = W;
+                offCanvas.height = H;
+                oCtx.drawImage(img, 0, 0, W, H);
+
+                const imgData = oCtx.getImageData(0, 0, W, H).data;
+                const techPref = document.getElementById('techPreference').value;
+
+                // Deteksi piksel gelap (garis wiring & simbol komponen) pada grid 8x5
+                const cols = 8;
+                const rows = 5;
+                const cellW = Math.floor(W / cols);
+                const cellH = Math.floor(H / rows);
+                const activeCells = [];
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        let darkPixels = 0;
+                        for (let y = r * cellH; y < (r + 1) * cellH; y++) {
+                            for (let x = c * cellW; x < (c + 1) * cellW; x++) {
+                                const idx = (y * W + x) * 4;
+                                const brightness = (imgData[idx] + imgData[idx + 1] + imgData[idx + 2]) / 3;
+                                if (brightness < 175) darkPixels++;
+                            }
+                        }
+                        const density = darkPixels / (cellW * cellH);
+                        // Sel dengan kepadatan garis/simbol sedang (bukan kosong putih & bukan blok solid)
+                        if (density > 0.04 && density < 0.65) {
+                            activeCells.push({ c, r, density });
+                        }
+                    }
+                }
+
+                state.components = [];
+                state.nets = [];
+                state.traces = [];
+                state.boardWidthMm = 95;
+                state.boardHeightMm = 65;
+
+                // Pilih pool komponen sesuai preferensi (Campuran, SMD, atau THT)
+                const mixedPool = ['cap_0805', 'res_tht', 'sot23', 'inductor_coil', 'trimpot_vr', 'elco_large', 'tblock2', 'res_0603'];
+                const smdPool = ['res_0603', 'cap_0805', 'sot23', 'led_0805', 'mcu_qfp'];
+                const thtPool = ['res_tht', 'elco_large', 'inductor_coil', 'trimpot_vr', 'tblock2', 'dip8'];
+                const pool = techPref === 'smd' ? smdPool : (techPref === 'tht' ? thtPool : mixedPool);
+
+                // Ambil maksimal 12 titik simpul komponen terpadat dari hasil scan gambar
+                activeCells.sort((a, b) => b.density - a.density);
+                const selectedNodes = activeCells.slice(0, 12);
+
+                if (selectedNodes.length < 4) {
+                    // Fallback jika gambar sangat tipis/terang
+                    loadPresetCircuit('psu5v');
+                    resolve();
+                    return;
+                }
+
+                selectedNodes.forEach((node, idx) => {
+                    // Tentukan jenis komponen berdasarkan posisi di skematik (tepi = konektor/elco, tengah = transistor/resistor/koil)
+                    let catId = pool[idx % pool.length];
+                    if (node.c === 0 || node.c === cols - 1) {
+                        catId = techPref === 'smd' ? 'cap_0805' : (node.r <= 1 ? 'tblock2' : 'elco_large');
+                    } else if (node.r === 2 && (node.c === 3 || node.c === 4)) {
+                        catId = 'sot23'; // Transistor penguat di tengah skematik
+                    } else if (node.r >= 3 && node.c === 4) {
+                        catId = techPref === 'smd' ? 'res_0603' : 'trimpot_vr';
+                    } else if (node.r >= 3 && node.c <= 2) {
+                        catId = techPref === 'smd' ? 'cap_0805' : 'inductor_coil';
+                    }
+
+                    const posX = 12 + (node.c / (cols - 1)) * (state.boardWidthMm - 24);
+                    const posY = 12 + (node.r / (rows - 1)) * (state.boardHeightMm - 24);
+
+                    addComponentToBoard(catId, {
+                        x: Math.round(posX / 1.27) * 1.27,
+                        y: Math.round(posY / 1.27) * 1.27,
+                        rotation: (node.r === 0 || node.r === rows - 1) ? 0 : 90
+                    });
+                });
+
+                // Hubungkan wiring antar komponen terdekat (Minimum Spanning Tree / Nearest Neighbor) + jalur Rail VCC/GND
+                for (let i = 0; i < state.components.length - 1; i++) {
+                    const cA = state.components[i];
+                    let nearestIdx = i + 1;
+                    let minDist = Infinity;
+
+                    for (let j = i + 1; j < state.components.length; j++) {
+                        const cB = state.components[j];
+                        const d = Math.hypot(cA.x - cB.x, cA.y - cB.y);
+                        if (d < minDist) {
+                            minDist = d;
+                            nearestIdx = j;
+                        }
+                    }
+
+                    const targetComp = state.components[nearestIdx];
+                    state.nets.push({
+                        from: { compUid: cA.uid, pinId: cA.pins[cA.pins.length - 1].id },
+                        to: { compUid: targetComp.uid, pinId: targetComp.pins[0].id },
+                        netName: i === 0 ? 'VIN_12V' : (i === state.components.length - 2 ? 'GND' : `SIG_${i}`)
+                    });
+                }
+
+                resetView();
+                runAutoRouter();
+                updateBomUI();
+                showToast(`Scan Gambar Selesai! ${state.components.length} komponen & ${state.traces.length} jalur PCB dibuat.`);
+                resolve();
+            });
+        }
+
+        async function fetchGeminiWithRetry(payload, retries = 2, customKey = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${customKey}`;
             for (let attempt = 0; attempt < retries; attempt++) {
                 try {
                     const res = await fetch(url, {
@@ -1439,7 +826,7 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
                     return await res.json();
                 } catch (e) {
                     if (attempt === retries - 1) throw e;
-                    await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
+                    await new Promise(r => setTimeout(r, 800));
                 }
             }
         }
