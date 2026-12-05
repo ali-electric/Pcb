@@ -83,19 +83,19 @@
 
         <!-- Quick Action Toolbar -->
         <div class="flex items-center gap-1.5 sm:gap-2">
-            <button onclick="openUploadModal()" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition text-white text-xs font-medium px-2.5 py-2 rounded-lg flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <button type="button" onclick="openUploadModal()" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition text-white text-xs font-medium px-2.5 py-2 rounded-lg flex items-center gap-1.5 shadow-md shadow-indigo-600/20 cursor-pointer">
                 <i class="fa-solid fa-camera"></i>
                 <span class="hidden sm:inline">Scan Skematik / Foto</span>
                 <span class="sm:hidden">Scan</span>
             </button>
 
-            <button onclick="runAutoRouter()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition text-white text-xs font-medium px-2.5 py-2 rounded-lg flex items-center gap-1.5 shadow-md shadow-emerald-600/20">
+            <button type="button" onclick="runAutoRouter()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition text-white text-xs font-medium px-2.5 py-2 rounded-lg flex items-center gap-1.5 shadow-md shadow-emerald-600/20 cursor-pointer">
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
                 <span class="hidden sm:inline">Auto-Route Jalur</span>
                 <span class="sm:hidden">Route</span>
             </button>
 
-            <button onclick="openExportModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 active:scale-95 transition text-slate-200 text-xs font-medium px-2.5 py-2 rounded-lg flex items-center gap-1.5">
+            <button type="button" onclick="openExportModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 active:scale-95 transition text-slate-200 text-xs font-medium px-2.5 py-2 rounded-lg flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-file-export text-amber-400"></i>
                 <span class="hidden md:inline">Export (PDF/XLS/DOC)</span>
                 <span class="md:hidden">Export</span>
@@ -110,13 +110,13 @@
         <aside id="leftSidebar" class="bg-slate-900/95 border-b lg:border-b-0 lg:border-r border-slate-800 w-full lg:w-72 flex flex-col shrink-0 z-10 max-h-[38vh] lg:max-h-full transition-all">
             <!-- Tabs Sidebar -->
             <div class="flex border-b border-slate-800 text-xs font-medium">
-                <button onclick="switchSidebarTab('components')" id="tab-components" class="flex-1 py-2.5 text-center border-b-2 border-emerald-500 text-emerald-400 bg-slate-800/40">
+                <button type="button" onclick="switchSidebarTab('components')" id="tab-components" class="flex-1 py-2.5 text-center border-b-2 border-emerald-500 text-emerald-400 bg-slate-800/40 cursor-pointer">
                     <i class="fa-solid fa-cubes mr-1"></i> Komponen
                 </button>
-                <button onclick="switchSidebarTab('templates')" id="tab-templates" class="flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-400 hover:text-slate-200">
+                <button type="button" onclick="switchSidebarTab('templates')" id="tab-templates" class="flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-400 hover:text-slate-200 cursor-pointer">
                     <i class="fa-solid fa-diagram-project mr-1"></i> Rangkaian
                 </button>
-                <button onclick="switchSidebarTab('bom')" id="tab-bom" class="flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-400 hover:text-slate-200">
+                <button type="button" onclick="switchSidebarTab('bom')" id="tab-bom" class="flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-400 hover:text-slate-200 cursor-pointer">
                     <i class="fa-solid fa-list-check mr-1"></i> Daftar (<span id="compCountBadge">0</span>)
                 </button>
             </div>
@@ -145,7 +145,15 @@
             <div id="panel-templates" class="p-3 overflow-y-auto flex-1 space-y-2 hidden">
                 <p class="text-[11px] text-slate-400 mb-2">Muat contoh rangkaian siap route otomatis:</p>
                 
-                <button onclick="loadPresetCircuit('psu5v')" class="w-full text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-750 border border-slate-700 transition group">
+                <button type="button" onclick="loadPresetCircuit('rfbooster')" class="w-full text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-750 border border-emerald-500/40 transition group cursor-pointer">
+                    <div class="flex justify-between items-center">
+                        <span class="font-semibold text-xs text-white group-hover:text-emerald-400">RF Antena Booster 12V (MPS9426)</span>
+                        <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">RF + Koil</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1">Penguat sinyal 2 transistor RF, koil induktor L1 7T, trimpot VR 100Ω & elco 100µF.</p>
+                </button>
+
+                <button type="button" onclick="loadPresetCircuit('psu5v')" class="w-full text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-750 border border-slate-700 transition group cursor-pointer">
                     <div class="flex justify-between items-center">
                         <span class="font-semibold text-xs text-white group-hover:text-emerald-400">Power Supply 12V ke 5V (LM7805)</span>
                         <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">THT + SMD</span>
@@ -153,20 +161,20 @@
                     <p class="text-[11px] text-slate-400 mt-1">Regulator tegangan lengkap dengan Kapasitor Elco besar, SMD 0805, Dioda & LED indikator.</p>
                 </button>
 
-                <button onclick="loadPresetCircuit('esp32sensor')" class="w-full text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-750 border border-slate-700 transition group">
+                <button type="button" onclick="loadPresetCircuit('esp32sensor')" class="w-full text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-750 border border-slate-700 transition group cursor-pointer">
                     <div class="flex justify-between items-center">
-                        <span class="font-semibold text-xs text-white group-hover:text-emerald-400">Modul IoT ESP32 + Sensor I2C</span>
+                        <span class="font-semibold text-xs text-white group-hover:text-emerald-400">Modul IoT MCU + Sensor I2C</span>
                         <span class="text-[10px] bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded">High Density</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">Mikrokontroler besar dengan resistor pull-up SMD 0603 kecil & pin header.</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Mikrokontroler QFP dengan resistor pull-up SMD 0603 kecil & pin header.</p>
                 </button>
 
-                <button onclick="loadPresetCircuit('audioamp')" class="w-full text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-750 border border-slate-700 transition group">
+                <button type="button" onclick="loadPresetCircuit('audioamp')" class="w-full text-left p-2.5 rounded-lg bg-slate-800 hover:bg-slate-750 border border-slate-700 transition group cursor-pointer">
                     <div class="flex justify-between items-center">
                         <span class="font-semibold text-xs text-white group-hover:text-emerald-400">Mini Audio Amplifier Class-D</span>
                         <span class="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded">Power</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-1">IC PAM8403, terminal blok besar, dan filter kapasitor.</p>
+                    <p class="text-[11px] text-slate-400 mt-1">IC DIP-8, terminal blok besar, dan filter kapasitor.</p>
                 </button>
             </div>
 
@@ -174,7 +182,7 @@
             <div id="panel-bom" class="p-3 overflow-y-auto flex-1 space-y-2 hidden">
                 <div class="flex justify-between items-center mb-1">
                     <span class="text-xs font-semibold text-slate-300">Komponen di Papan</span>
-                    <button onclick="clearBoard()" class="text-[11px] text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i> Hapus Semua</button>
+                    <button type="button" onclick="clearBoard()" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer"><i class="fa-solid fa-trash"></i> Hapus Semua</button>
                 </div>
                 <div id="activeBomList" class="space-y-1.5 text-xs">
                     <!-- List komponen aktif -->
@@ -191,19 +199,19 @@
                 <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
                     <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mr-1">Layers:</span>
                     
-                    <button onclick="toggleLayer('topCopper')" id="btn-topCopper" class="px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                    <button type="button" onclick="toggleLayer('topCopper')" id="btn-topCopper" class="px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-500/40 cursor-pointer">
                         <span class="w-2 h-2 rounded-full bg-rose-500"></span> Top Copper
                     </button>
                     
-                    <button onclick="toggleLayer('bottomCopper')" id="btn-bottomCopper" class="px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1.5 bg-blue-500/20 text-blue-300 border border-blue-500/40">
+                    <button type="button" onclick="toggleLayer('bottomCopper')" id="btn-bottomCopper" class="px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1.5 bg-blue-500/20 text-blue-300 border border-blue-500/40 cursor-pointer">
                         <span class="w-2 h-2 rounded-full bg-blue-500"></span> Bottom Copper
                     </button>
                     
-                    <button onclick="toggleLayer('silkscreen')" id="btn-silkscreen" class="px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                    <button type="button" onclick="toggleLayer('silkscreen')" id="btn-silkscreen" class="px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40 cursor-pointer">
                         <span class="w-2 h-2 rounded-full bg-amber-400"></span> Silkscreen
                     </button>
 
-                    <button onclick="toggleLayer('ratsnest')" id="btn-ratsnest" class="px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                    <button type="button" onclick="toggleLayer('ratsnest')" id="btn-ratsnest" class="px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer">
                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Wiring Net
                     </button>
                 </div>
@@ -217,7 +225,7 @@
                         <option value="1.5">Jalur: 1.50mm (High Current)</option>
                     </select>
 
-                    <button onclick="toggleViewMode()" id="viewModeBtn" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] px-2.5 py-1 rounded flex items-center gap-1">
+                    <button type="button" onclick="toggleViewMode()" id="viewModeBtn" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] px-2.5 py-1 rounded flex items-center gap-1 cursor-pointer">
                         <i class="fa-solid fa-eye text-cyan-400"></i> <span id="viewModeText">Mode: Desain</span>
                     </button>
                 </div>
@@ -230,16 +238,16 @@
                 <!-- Selected Component Floating Action Bar (Bottom Center) -->
                 <div id="selectedToolbar" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-slate-700 px-3 py-2 rounded-xl shadow-2xl flex items-center gap-2 z-20 backdrop-blur-md">
                     <span id="selectedLabel" class="text-xs font-mono font-semibold text-emerald-400 pr-2 border-r border-slate-700">R1 (0805)</span>
-                    <button onclick="rotateSelected()" class="p-2 hover:bg-slate-800 rounded-lg text-slate-200 text-xs flex items-center gap-1" title="Putar 90°">
+                    <button type="button" onclick="rotateSelected()" class="p-2 hover:bg-slate-800 rounded-lg text-slate-200 text-xs flex items-center gap-1 cursor-pointer" title="Putar 90°">
                         <i class="fa-solid fa-rotate-right text-cyan-400"></i> <span class="hidden sm:inline">Putar</span>
                     </button>
-                    <button onclick="flipSelectedLayer()" class="p-2 hover:bg-slate-800 rounded-lg text-slate-200 text-xs flex items-center gap-1" title="Pindah Top/Bottom">
+                    <button type="button" onclick="flipSelectedLayer()" class="p-2 hover:bg-slate-800 rounded-lg text-slate-200 text-xs flex items-center gap-1 cursor-pointer" title="Pindah Top/Bottom">
                         <i class="fa-solid fa-layer-group text-amber-400"></i> <span class="hidden sm:inline">Sisi PCB</span>
                     </button>
-                    <button onclick="startManualWire()" class="p-2 hover:bg-slate-800 rounded-lg text-slate-200 text-xs flex items-center gap-1" title="Hubungkan Jalur">
+                    <button type="button" onclick="startManualWire()" class="p-2 hover:bg-slate-800 rounded-lg text-slate-200 text-xs flex items-center gap-1 cursor-pointer" title="Hubungkan Jalur">
                         <i class="fa-solid fa-bezier-curve text-emerald-400"></i> <span class="hidden sm:inline">Kabel</span>
                     </button>
-                    <button onclick="deleteSelected()" class="p-2 hover:bg-rose-950/60 rounded-lg text-rose-400 text-xs flex items-center gap-1" title="Hapus">
+                    <button type="button" onclick="deleteSelected()" class="p-2 hover:bg-rose-950/60 rounded-lg text-rose-400 text-xs flex items-center gap-1 cursor-pointer" title="Hapus">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
@@ -253,13 +261,13 @@
 
                 <!-- Zoom Controls (Bottom Right) -->
                 <div class="absolute bottom-3 right-3 flex flex-col gap-1.5 z-10">
-                    <button onclick="zoomCanvas(1.2)" class="w-8 h-8 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 hover:bg-slate-800 flex items-center justify-center shadow-lg">
+                    <button type="button" onclick="zoomCanvas(1.2)" class="w-8 h-8 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 hover:bg-slate-800 flex items-center justify-center shadow-lg cursor-pointer">
                         <i class="fa-solid fa-plus text-xs"></i>
                     </button>
-                    <button onclick="zoomCanvas(0.8)" class="w-8 h-8 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 hover:bg-slate-800 flex items-center justify-center shadow-lg">
+                    <button type="button" onclick="zoomCanvas(0.8)" class="w-8 h-8 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 hover:bg-slate-800 flex items-center justify-center shadow-lg cursor-pointer">
                         <i class="fa-solid fa-minus text-xs"></i>
                     </button>
-                    <button onclick="resetView()" class="w-8 h-8 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 hover:bg-slate-800 flex items-center justify-center shadow-lg" title="Reset Zoom">
+                    <button type="button" onclick="resetView()" class="w-8 h-8 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 hover:bg-slate-800 flex items-center justify-center shadow-lg cursor-pointer" title="Reset Zoom">
                         <i class="fa-solid fa-compress text-xs"></i>
                     </button>
                 </div>
@@ -275,18 +283,18 @@
                     <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i>
                     <h2 class="font-bold text-white text-sm sm:text-base">Konversi Foto Skematik ke Layer PCB</h2>
                 </div>
-                <button onclick="closeUploadModal()" class="text-slate-400 hover:text-white p-1">
+                <button type="button" onclick="closeUploadModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
 
             <div class="p-4 overflow-y-auto space-y-4">
                 <p class="text-xs text-slate-300 leading-relaxed">
-                    Unggah foto skematik kertas, gambar wiring, atau diagram blok rangkaian. AI akan mengenali komponen (kecil SMD & besar THT), mendeteksi ukuran fisik, serta membuat jalur PCB otomatis.
+                    Unggah foto skematik kertas, gambar wiring, atau diagram blok rangkaian. Sistem akan mengenali komponen (kecil SMD & besar THT), mendeteksi ukuran fisik, serta membuat jalur PCB otomatis.
                 </p>
 
                 <!-- Dropzone / File Input -->
-                <label for="schematicFileInput" class="border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer bg-slate-800/40 transition relative overflow-hidden min-h-[180px]">
+                <label for="schematicFileInput" class="border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer bg-slate-800/40 transition relative overflow-hidden min-h-[170px]">
                     <div id="uploadPlaceholder" class="text-center space-y-2">
                         <div class="w-12 h-12 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto text-xl">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
@@ -295,7 +303,7 @@
                         <div class="text-[11px] text-slate-400">Mendukung JPG, PNG, WEBP (Skematik Tangan atau Digital)</div>
                     </div>
 
-                    <img id="imagePreview" class="hidden max-h-52 rounded-lg object-contain z-10" alt="Preview Skematik">
+                    <img id="imagePreview" class="hidden max-h-48 rounded-lg object-contain z-10" alt="Preview Skematik">
                     <div id="aiScannerOverlay" class="hidden scanner-bar z-20"></div>
                     <input type="file" id="schematicFileInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
                 </label>
@@ -343,8 +351,8 @@
             </div>
 
             <div class="p-4 border-t border-slate-800 bg-slate-900/90 flex justify-end gap-2">
-                <button onclick="closeUploadModal()" class="px-4 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800">Batal</button>
-                <button id="processAiBtn" onclick="processSchematicWithAI()" disabled class="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center gap-1.5 shadow-lg shadow-indigo-600/20">
+                <button type="button" onclick="closeUploadModal()" class="px-4 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 cursor-pointer">Batal</button>
+                <button type="button" id="processAiBtn" onclick="processSchematicWithAI()" disabled class="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center gap-1.5 shadow-lg shadow-indigo-600/20 cursor-pointer">
                     <i class="fa-solid fa-microchip"></i> Konversi ke PCB Sekarang
                 </button>
             </div>
@@ -359,7 +367,7 @@
                     <i class="fa-solid fa-file-export text-amber-400"></i>
                     <h2 class="font-bold text-white text-sm sm:text-base">Download Hasil Desain PCB</h2>
                 </div>
-                <button onclick="closeExportModal()" class="text-slate-400 hover:text-white p-1">
+                <button type="button" onclick="closeExportModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -368,7 +376,7 @@
                 <p class="text-xs text-slate-400 mb-3">Pilih format dokumen atau file manufaktur PCB yang ingin diunduh:</p>
 
                 <!-- PDF Export -->
-                <button onclick="exportToPDF()" class="w-full p-3 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center justify-between transition group">
+                <button type="button" onclick="exportToPDF()" class="w-full p-3 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center justify-between transition group cursor-pointer">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center text-lg">
                             <i class="fa-solid fa-file-pdf"></i>
@@ -382,7 +390,7 @@
                 </button>
 
                 <!-- Excel Export -->
-                <button onclick="exportToExcel()" class="w-full p-3 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center justify-between transition group">
+                <button type="button" onclick="exportToExcel()" class="w-full p-3 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center justify-between transition group cursor-pointer">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
                             <i class="fa-solid fa-file-excel"></i>
@@ -396,7 +404,7 @@
                 </button>
 
                 <!-- Word Export -->
-                <button onclick="exportToWord()" class="w-full p-3 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center justify-between transition group">
+                <button type="button" onclick="exportToWord()" class="w-full p-3 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center justify-between transition group cursor-pointer">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center text-lg">
                             <i class="fa-solid fa-file-word"></i>
@@ -411,10 +419,10 @@
 
                 <!-- High-Res PNG & Gerber JSON -->
                 <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button onclick="exportToPNG()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center justify-center gap-2 text-xs font-medium text-slate-200">
+                    <button type="button" onclick="exportToPNG()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center justify-center gap-2 text-xs font-medium text-slate-200 cursor-pointer">
                         <i class="fa-solid fa-image text-purple-400"></i> Gambar PNG HD
                     </button>
-                    <button onclick="exportToGerberSim()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center justify-center gap-2 text-xs font-medium text-slate-200">
+                    <button type="button" onclick="exportToGerberSim()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center justify-center gap-2 text-xs font-medium text-slate-200 cursor-pointer">
                         <i class="fa-solid fa-code text-cyan-400"></i> File Gerber (.GBR)
                     </button>
                 </div>
@@ -431,17 +439,11 @@
     <script>
         /**
          * ============================================================================
-         * PCB LAYER & AUTO-ROUTER STUDIO PRO - ENGINE UTAMA
+         * PCB LAYER & AUTO-ROUTER STUDIO PRO - ENGINE UTAMA (FULL STANDALONE)
          * ============================================================================
-         * Fitur:
-         * 1. Katalog Komponen Multi-Ukuran (SMD 0603, 0805, SOT-23, TQFP hingga Elco Besar, Terminal Block, IC DIP).
-         * 2. Canvas Interaktif Multi-Touch (PC & HP) dengan Zoom, Pan, Drag & Drop, Rotasi.
-         * 3. AI Schematic Vision Converter menggunakan Gemini API (membaca foto rangkaian -> komponen & jalur).
-         * 4. Algoritma Auto-Router 45-derajat (Octilinear PCB Routing) untuk Top & Bottom Copper.
-         * 5. Ekspor Multi-Format: PDF (1:1 Layout), Excel (.xlsx BOM), Word (.doc), PNG HD, dan Gerber (.gbr).
          */
 
-        const apiKey = ""; // Runtime API Key disuntikkan secara otomatis oleh environment
+        const apiKey = ""; // Runtime API Key disuntikkan secara otomatis di lingkungan sandbox
 
         // --- KATALOG KOMPONEN ELEKTRONIK (KECIL SMD & BESAR THT) ---
         const COMPONENT_CATALOG = [
@@ -504,14 +506,235 @@
             },
             {
                 id: 'led_0805',
-// ... existing code ... -->
+                name: 'LED SMD 0805',
+                prefix: 'D',
+                category: 'SMD Kecil',
+                widthMm: 2.0,
+                heightMm: 1.25,
+                mount: 'SMD',
+                color: '#059669',
+                pins: [
+                    { id: 1, dx: -1.0, dy: 0, type: 'smd', w: 0.8, h: 1.3 },
+                    { id: 2, dx: 1.0, dy: 0, type: 'smd', w: 0.8, h: 1.3 }
+                ]
+            },
+            {
+                id: 'sot23',
+                name: 'Transistor SOT-23 / RF',
+                prefix: 'Q',
+                category: 'SMD Semi',
+                widthMm: 2.9,
+                heightMm: 2.4,
+                mount: 'SMD',
+                color: '#0f172a',
+                pins: [
+                    { id: 1, dx: -0.95, dy: 1.1, type: 'smd', w: 0.6, h: 0.8 },
+                    { id: 2, dx: 0.95, dy: 1.1, type: 'smd', w: 0.6, h: 0.8 },
+                    { id: 3, dx: 0, dy: -1.1, type: 'smd', w: 0.6, h: 0.8 }
+                ]
+            },
+            {
+                id: 'res_tht',
+                name: 'Resistor Axial 1/4W',
+                prefix: 'R',
+                category: 'THT Standar',
+                widthMm: 10.16,
+                heightMm: 2.5,
+                mount: 'THT',
+                color: '#d97706',
+                pins: [
+                    { id: 1, dx: -5.08, dy: 0, type: 'tht', r: 0.85 },
+                    { id: 2, dx: 5.08, dy: 0, type: 'tht', r: 0.85 }
+                ]
+            },
+            {
+                id: 'elco_large',
+                name: 'Elco Besar (Ø 10mm)',
+                prefix: 'C',
+                category: 'THT Besar',
+                widthMm: 10.0,
+                heightMm: 10.0,
+                mount: 'THT',
+                color: '#1d4ed8',
+                isCircle: true,
+                pins: [
+                    { id: 1, dx: -2.5, dy: 0, type: 'tht', r: 1.0 },
+                    { id: 2, dx: 2.5, dy: 0, type: 'tht', r: 1.0 }
+                ]
+            },
+            {
+                id: 'dip8',
+                name: 'IC DIP-8 (555 / OpAmp)',
+                prefix: 'U',
+                category: 'IC THT',
+                widthMm: 9.8,
+                heightMm: 7.62,
+                mount: 'THT',
+                color: '#111827',
+                pins: [
+                    { id: 1, dx: -3.81, dy: 3.81, type: 'tht', r: 0.8 },
+                    { id: 2, dx: -1.27, dy: 3.81, type: 'tht', r: 0.8 },
+                    { id: 3, dx: 1.27, dy: 3.81, type: 'tht', r: 0.8 },
+                    { id: 4, dx: 3.81, dy: 3.81, type: 'tht', r: 0.8 },
+                    { id: 5, dx: 3.81, dy: -3.81, type: 'tht', r: 0.8 },
+                    { id: 6, dx: 1.27, dy: -3.81, type: 'tht', r: 0.8 },
+                    { id: 7, dx: -1.27, dy: -3.81, type: 'tht', r: 0.8 },
+                    { id: 8, dx: -3.81, dy: -3.81, type: 'tht', r: 0.8 }
+                ]
+            },
+            {
+                id: 'to220',
+                name: 'Regulator TO-220 (7805)',
+                prefix: 'U',
+                category: 'Power Besar',
+                widthMm: 10.4,
+                heightMm: 4.6,
+                mount: 'THT',
+                color: '#1f2937',
+                pins: [
+                    { id: 1, dx: -2.54, dy: 0, type: 'tht', r: 0.95 },
+                    { id: 2, dx: 0, dy: 0, type: 'tht', r: 0.95 },
+                    { id: 3, dx: 2.54, dy: 0, type: 'tht', r: 0.95 }
+                ]
+            },
+            {
+                id: 'tblock2',
+                name: 'Terminal Blok 2-Pin',
+                prefix: 'J',
+                category: 'Konektor Besar',
+                widthMm: 10.0,
+                heightMm: 7.5,
+                mount: 'THT',
+                color: '#047857',
+                pins: [
+                    { id: 1, dx: -2.5, dy: 0, type: 'tht', r: 1.2 },
+                    { id: 2, dx: 2.5, dy: 0, type: 'tht', r: 1.2 }
+                ]
+            },
+            {
+                id: 'mcu_qfp',
+                name: 'IC MCU TQFP-16 (Mini)',
+                prefix: 'U',
+                category: 'IC SMD',
+                widthMm: 7.0,
+                heightMm: 7.0,
+                mount: 'SMD',
+                color: '#090d16',
+                pins: [
+                    { id: 1, dx: -2.4, dy: 3.6, type: 'smd', w: 0.45, h: 1.0 },
+                    { id: 2, dx: -0.8, dy: 3.6, type: 'smd', w: 0.45, h: 1.0 },
+                    { id: 3, dx: 0.8, dy: 3.6, type: 'smd', w: 0.45, h: 1.0 },
+                    { id: 4, dx: 2.4, dy: 3.6, type: 'smd', w: 0.45, h: 1.0 },
+                    { id: 5, dx: 3.6, dy: 2.4, type: 'smd', w: 1.0, h: 0.45 },
+                    { id: 6, dx: 3.6, dy: 0.8, type: 'smd', w: 1.0, h: 0.45 },
+                    { id: 7, dx: 3.6, dy: -0.8, type: 'smd', w: 1.0, h: 0.45 },
+                    { id: 8, dx: 3.6, dy: -2.4, type: 'smd', w: 1.0, h: 0.45 }
+                ]
+            }
+        ];
+
+        // --- STATE UTAMA APLIKASI ---
+        const state = {
+            boardWidthMm: 95,
+            boardHeightMm: 70,
+            pxPerMm: 6.5,
+            panX: 0,
+            panY: 0,
+            zoom: 1,
+            components: [],
+            nets: [],
+            traces: [],
+            layers: {
+                topCopper: true,
+                bottomCopper: true,
+                silkscreen: true,
+                ratsnest: true
+            },
+            traceWidthMm: 0.5,
+            viewMode: 'design', // 'design' atau 'realistic'
+            selectedCompUid: null,
+            draggingComp: null,
+            dragOffsetMm: { x: 0, y: 0 },
+            isPanning: false,
+            lastPointer: { x: 0, y: 0 },
+            wiringFromCompUid: null,
+            uploadedImageBase64: null,
+            uploadedImageMime: 'image/jpeg'
+        };
+
+        const canvas = document.getElementById('pcbCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // ============================================================================
+        // INISIALISASI & RESPONSIVE CANVAS
+        // ============================================================================
+        window.onload = function() {
+            renderCatalogUI();
+            resizeCanvas();
+            loadPresetCircuit('rfbooster');
+            window.addEventListener('resize', resizeCanvas);
+            setupPointerEvents();
+        };
+
+        function resizeCanvas() {
+            const container = document.getElementById('canvasContainer');
+            if (!container) return;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = container.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            resetView();
+        }
+
+        function resetView() {
+            const container = document.getElementById('canvasContainer');
+            if (!container) return;
+            const rect = container.getBoundingClientRect();
+            const scaleX = (rect.width * 0.82) / (state.boardWidthMm * state.pxPerMm);
+            const scaleY = (rect.height * 0.80) / (state.boardHeightMm * state.pxPerMm);
+            state.zoom = Math.max(0.45, Math.min(2.4, Math.min(scaleX, scaleY)));
+            state.panX = (rect.width - state.boardWidthMm * state.pxPerMm * state.zoom) / 2;
+            state.panY = (rect.height - state.boardHeightMm * state.pxPerMm * state.zoom) / 2;
+            drawPCB();
+        }
+
+        function zoomCanvas(factor) {
+            const container = document.getElementById('canvasContainer');
+            const rect = container.getBoundingClientRect();
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const oldZoom = state.zoom;
+            state.zoom = Math.max(0.35, Math.min(4.0, state.zoom * factor));
+            state.panX = cx - (cx - state.panX) * (state.zoom / oldZoom);
+            state.panY = cy - (cy - state.panY) * (state.zoom / oldZoom);
+            drawPCB();
+        }
+
+        // ============================================================================
+        // MANAJEMEN KATALOG & KOMPONEN
+        // ============================================================================
+        function renderCatalogUI() {
+            const grid = document.getElementById('componentCatalog');
+            if (!grid) return;
+            grid.innerHTML = COMPONENT_CATALOG.map(item => `
+                <button type="button" onclick="addComponentAndFocus('${item.id}')" class="p-2 rounded-lg bg-slate-800/90 hover:bg-slate-750 active:scale-95 border border-slate-700/80 text-left transition flex flex-col justify-between group cursor-pointer">
+                    <div class="flex items-center justify-between w-full">
+                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${item.mount === 'SMD' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-amber-500/20 text-amber-300'}">${item.mount}</span>
+                        <span class="text-[10px] text-slate-400 font-mono">${item.widthMm}x${item.heightMm}mm</span>
+                    </div>
+                    <div class="text-[11px] font-semibold text-slate-100 group-hover:text-emerald-400 mt-1.5 leading-tight">${item.name}</div>
+                </button>
+            `).join('');
+        }
+
         function getDefaultValue(id) {
             const map = {
                 'res_0603': '10kΩ',
                 'cap_0805': '100nF',
                 'inductor_coil': '7T D5mm',
                 'trimpot_vr': '100Ω',
-                'led_0805': 'Green LED',
+                'led_0805': 'LED 5mm',
                 'sot23': 'MPS9426',
                 'res_tht': '4.7kΩ',
                 'elco_large': '100µF/25V',
@@ -522,26 +745,655 @@
             };
             return map[id] || 'STD';
         }
-// ... existing code ... -->
+
+        function addComponentAndFocus(catalogId) {
+            const comp = addComponentToBoard(catalogId, {});
+            if (comp) {
+                selectComponent(comp.uid);
+                showToast(`Ditambahkan: ${comp.designator} (${comp.name})`);
+                drawPCB();
+            }
+        }
+
+        function addComponentToBoard(catalogId, opts = {}) {
+            const def = COMPONENT_CATALOG.find(c => c.id === catalogId) || COMPONENT_CATALOG[0];
+            const samePrefixCount = state.components.filter(c => c.prefix === def.prefix).length + 1;
+            const uid = 'cmp_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
+
+            const comp = {
+                uid,
+                catalogId: def.id,
+                name: def.name,
+                prefix: def.prefix,
+                designator: opts.designator || `${def.prefix}${samePrefixCount}`,
+                value: opts.value || getDefaultValue(def.id),
+                widthMm: def.widthMm,
+                heightMm: def.heightMm,
+                mount: def.mount,
+                color: def.color,
+                isCircle: !!def.isCircle,
+                x: opts.x !== undefined ? opts.x : (state.boardWidthMm / 2 + (Math.random() - 0.5) * 20),
+                y: opts.y !== undefined ? opts.y : (state.boardHeightMm / 2 + (Math.random() - 0.5) * 16),
+                rotation: opts.rotation || 0,
+                layer: opts.layer || 'top',
+                pins: JSON.parse(JSON.stringify(def.pins))
+            };
+
+            state.components.push(comp);
+            updateBomUI();
+            return comp;
+        }
+
+        function getAbsolutePinPos(comp, pin) {
+            const rad = (comp.rotation * Math.PI) / 180;
+            const rx = pin.dx * Math.cos(rad) - pin.dy * Math.sin(rad);
+            const ry = pin.dx * Math.sin(rad) + pin.dy * Math.cos(rad);
+            return {
+                x: comp.x + rx,
+                y: comp.y + ry
+            };
+        }
+
+        // ============================================================================
+        // PRESET RANGKAIAN ELEKTRONIK SIAP ROUTE
+        // ============================================================================
+        function loadPresetCircuit(presetName) {
+            state.components = [];
+            state.nets = [];
+            state.traces = [];
+            state.selectedCompUid = null;
+            updateSelectedToolbar();
+
+            if (presetName === 'rfbooster') {
+                state.boardWidthMm = 90;
+                state.boardHeightMm = 60;
+                const jAnt = addComponentToBoard('tblock2', { designator: 'ANT', value: 'Antena IN', x: 14, y: 20, rotation: 90 });
+                const c1 = addComponentToBoard('cap_0805', { designator: 'C1', value: '100nF', x: 26, y: 12, rotation: 90 });
+                const l1 = addComponentToBoard('inductor_coil', { designator: 'L1', value: '7T D5mm', x: 24, y: 44, rotation: 90 });
+                const c2 = addComponentToBoard('cap_0805', { designator: 'C2', value: '27pF', x: 34, y: 28, rotation: 0 });
+                const r1 = addComponentToBoard('res_tht', { designator: 'R1', value: '4.7kΩ', x: 42, y: 14, rotation: 90 });
+                const q1 = addComponentToBoard('sot23', { designator: 'Q1', value: 'MPS9426', x: 46, y: 32, rotation: 0 });
+                const r2 = addComponentToBoard('res_0603', { designator: 'R2', value: '22kΩ', x: 56, y: 20, rotation: 0 });
+                const q2 = addComponentToBoard('sot23', { designator: 'Q2', value: 'MPS9426', x: 64, y: 32, rotation: 0 });
+                const vr1 = addComponentToBoard('trimpot_vr', { designator: 'VR1', value: '100Ω', x: 64, y: 48, rotation: 0 });
+                const c3 = addComponentToBoard('elco_large', { designator: 'C3', value: '100µF/25V', x: 78, y: 42, rotation: 0 });
+                const jOut = addComponentToBoard('tblock2', { designator: 'OUT', value: 'TO TUNER', x: 78, y: 18, rotation: 90 });
+
+                state.nets = [
+                    { from: { compUid: jAnt.uid, pinId: 1 }, to: { compUid: c1.uid, pinId: 1 }, netName: 'ANT_IN' },
+                    { from: { compUid: jAnt.uid, pinId: 1 }, to: { compUid: c2.uid, pinId: 1 }, netName: 'RF_SIG1' },
+                    { from: { compUid: c2.uid, pinId: 1 }, to: { compUid: l1.uid, pinId: 1 }, netName: 'RF_TANK' },
+                    { from: { compUid: c2.uid, pinId: 2 }, to: { compUid: q1.uid, pinId: 1 }, netName: 'Q1_BASE' },
+                    { from: { compUid: r1.uid, pinId: 2 }, to: { compUid: q1.uid, pinId: 3 }, netName: 'Q1_COL' },
+                    { from: { compUid: q1.uid, pinId: 3 }, to: { compUid: r2.uid, pinId: 1 }, netName: 'STAGE_CPL' },
+                    { from: { compUid: r2.uid, pinId: 2 }, to: { compUid: q2.uid, pinId: 1 }, netName: 'Q2_BASE' },
+                    { from: { compUid: q2.uid, pinId: 2 }, to: { compUid: vr1.uid, pinId: 2 }, netName: 'GAIN_ADJ' },
+                    { from: { compUid: q2.uid, pinId: 3 }, to: { compUid: jOut.uid, pinId: 1 }, netName: 'RF_OUT' },
+                    { from: { compUid: r1.uid, pinId: 1 }, to: { compUid: c3.uid, pinId: 1 }, netName: 'VCC_12V' },
+                    { from: { compUid: l1.uid, pinId: 2 }, to: { compUid: vr1.uid, pinId: 1 }, netName: 'GND' },
+                    { from: { compUid: vr1.uid, pinId: 3 }, to: { compUid: c3.uid, pinId: 2 }, netName: 'GND' }
+                ];
+            } else if (presetName === 'psu5v') {
+                state.boardWidthMm = 85;
+                state.boardHeightMm = 55;
+                const jIn = addComponentToBoard('tblock2', { designator: 'J1', value: 'DC IN 12V', x: 14, y: 27, rotation: 90 });
+                const cIn = addComponentToBoard('elco_large', { designator: 'C1', value: '1000µF/25V', x: 30, y: 27, rotation: 0 });
+                const uReg = addComponentToBoard('to220', { designator: 'U1', value: 'LM7805', x: 48, y: 22, rotation: 0 });
+                const cOut = addComponentToBoard('cap_0805', { designator: 'C2', value: '100nF', x: 62, y: 22, rotation: 90 });
+                const rLed = addComponentToBoard('res_0603', { designator: 'R1', value: '1kΩ', x: 62, y: 38, rotation: 0 });
+                const dLed = addComponentToBoard('led_0805', { designator: 'D1', value: 'PWR LED', x: 74, y: 38, rotation: 90 });
+                const jOut = addComponentToBoard('tblock2', { designator: 'J2', value: 'OUT 5V', x: 74, y: 20, rotation: 90 });
+
+                state.nets = [
+                    { from: { compUid: jIn.uid, pinId: 1 }, to: { compUid: cIn.uid, pinId: 1 }, netName: 'VIN_12V' },
+                    { from: { compUid: cIn.uid, pinId: 1 }, to: { compUid: uReg.uid, pinId: 1 }, netName: 'VIN_12V' },
+                    { from: { compUid: uReg.uid, pinId: 3 }, to: { compUid: cOut.uid, pinId: 1 }, netName: 'VCC_5V' },
+                    { from: { compUid: cOut.uid, pinId: 1 }, to: { compUid: jOut.uid, pinId: 1 }, netName: 'VCC_5V' },
+                    { from: { compUid: cOut.uid, pinId: 1 }, to: { compUid: rLed.uid, pinId: 1 }, netName: 'VCC_5V' },
+                    { from: { compUid: rLed.uid, pinId: 2 }, to: { compUid: dLed.uid, pinId: 1 }, netName: 'LED_A' },
+                    { from: { compUid: jIn.uid, pinId: 2 }, to: { compUid: cIn.uid, pinId: 2 }, netName: 'GND' },
+                    { from: { compUid: cIn.uid, pinId: 2 }, to: { compUid: uReg.uid, pinId: 2 }, netName: 'GND' },
+                    { from: { compUid: uReg.uid, pinId: 2 }, to: { compUid: jOut.uid, pinId: 2 }, netName: 'GND' },
+                    { from: { compUid: dLed.uid, pinId: 2 }, to: { compUid: jOut.uid, pinId: 2 }, netName: 'GND' }
+                ];
+            } else if (presetName === 'esp32sensor') {
+                state.boardWidthMm = 90;
+                state.boardHeightMm = 65;
+                const mcu = addComponentToBoard('mcu_qfp', { designator: 'U1', value: 'MCU QFP', x: 45, y: 32, rotation: 0 });
+                const r1 = addComponentToBoard('res_0603', { designator: 'R1', value: '4.7kΩ', x: 25, y: 22, rotation: 0 });
+                const r2 = addComponentToBoard('res_0603', { designator: 'R2', value: '4.7kΩ', x: 25, y: 30, rotation: 0 });
+                const c1 = addComponentToBoard('cap_0805', { designator: 'C1', value: '100nF', x: 66, y: 24, rotation: 90 });
+                const j1 = addComponentToBoard('tblock2', { designator: 'J1', value: 'I2C BUS', x: 16, y: 46, rotation: 90 });
+                const d1 = addComponentToBoard('led_0805', { designator: 'D1', value: 'STATUS', x: 72, y: 46, rotation: 0 });
+
+                state.nets = [
+                    { from: { compUid: j1.uid, pinId: 1 }, to: { compUid: r1.uid, pinId: 1 }, netName: 'SDA' },
+                    { from: { compUid: r1.uid, pinId: 2 }, to: { compUid: mcu.uid, pinId: 1 }, netName: 'SDA' },
+                    { from: { compUid: j1.uid, pinId: 2 }, to: { compUid: r2.uid, pinId: 1 }, netName: 'SCL' },
+                    { from: { compUid: r2.uid, pinId: 2 }, to: { compUid: mcu.uid, pinId: 2 }, netName: 'SCL' },
+                    { from: { compUid: mcu.uid, pinId: 5 }, to: { compUid: c1.uid, pinId: 1 }, netName: 'VDD' },
+                    { from: { compUid: mcu.uid, pinId: 7 }, to: { compUid: d1.uid, pinId: 1 }, netName: 'GPIO_LED' }
+                ];
+            } else {
+                state.boardWidthMm = 80;
+                state.boardHeightMm = 55;
+                const jIn = addComponentToBoard('tblock2', { designator: 'J1', value: 'AUDIO IN', x: 14, y: 27, rotation: 90 });
+                const cIn = addComponentToBoard('cap_0805', { designator: 'C1', value: '1µF', x: 28, y: 27, rotation: 0 });
+                const ic = addComponentToBoard('dip8', { designator: 'U1', value: 'LM386', x: 46, y: 27, rotation: 0 });
+                const cOut = addComponentToBoard('elco_large', { designator: 'C2', value: '220µF', x: 64, y: 27, rotation: 0 });
+                const jSpk = addComponentToBoard('tblock2', { designator: 'J2', value: 'SPEAKER', x: 74, y: 27, rotation: 90 });
+
+                state.nets = [
+                    { from: { compUid: jIn.uid, pinId: 1 }, to: { compUid: cIn.uid, pinId: 1 }, netName: 'AIN' },
+                    { from: { compUid: cIn.uid, pinId: 2 }, to: { compUid: ic.uid, pinId: 3 }, netName: 'AMP_IN' },
+                    { from: { compUid: ic.uid, pinId: 5 }, to: { compUid: cOut.uid, pinId: 1 }, netName: 'AMP_OUT' },
+                    { from: { compUid: cOut.uid, pinId: 2 }, to: { compUid: jSpk.uid, pinId: 1 }, netName: 'SPK+' },
+                    { from: { compUid: jIn.uid, pinId: 2 }, to: { compUid: ic.uid, pinId: 4 }, netName: 'GND' },
+                    { from: { compUid: ic.uid, pinId: 4 }, to: { compUid: jSpk.uid, pinId: 2 }, netName: 'GND' }
+                ];
+            }
+
+            resetView();
+            runAutoRouter();
+            updateBomUI();
+        }
+
+        // ============================================================================
+        // ALGORITMA AUTO-ROUTER 45-DERAJAT (OCTILINEAR PCB ROUTING)
+        // ============================================================================
+        function runAutoRouter() {
+            state.traces = [];
+            const layerPref = document.getElementById('layerPreference')?.value || '2layer';
+
+            state.nets.forEach((net, idx) => {
+                const compA = state.components.find(c => c.uid === net.from.compUid);
+                const compB = state.components.find(c => c.uid === net.to.compUid);
+                if (!compA || !compB) return;
+
+                const pinA = compA.pins.find(p => p.id === net.from.pinId) || compA.pins[0];
+                const pinB = compB.pins.find(p => p.id === net.to.pinId) || compB.pins[0];
+
                 const p1 = getAbsolutePinPos(compA, pinA);
                 const p2 = getAbsolutePinPos(compB, pinB);
 
-                // Tentukan layer: patuhi pilihan 1-Layer (Single Side Bottom) atau 2-Layer
-                const layerPref = document.getElementById('layerPreference')?.value || '2layer';
                 let layer = 'bottomCopper';
                 if (layerPref === '2layer' && (compA.mount === 'SMD' || compB.mount === 'SMD')) {
                     layer = (idx % 3 === 0 && compA.mount === 'THT') ? 'bottomCopper' : 'topCopper';
                 }
 
-                // Hitung jalur 45-derajat profesional (Octilinear) dengan sedikit offset kanal agar tidak bertumpuk
-// ... existing code ... -->
+                // Jalur 45-derajat profesional (Octilinear) dengan offset kanal agar jalur rapi
+                const dx = p2.x - p1.x;
+                const dy = p2.y - p1.y;
+                const absDx = Math.abs(dx);
+                const absDy = Math.abs(dy);
+                const channelOffset = ((idx % 5) - 2) * 0.9;
+
+                let points = [{ x: p1.x, y: p1.y }];
+
+                if (absDx > absDy) {
+                    const diag = absDy;
+                    const midX = p1.x + Math.sign(dx) * (absDx - diag) / 2 + channelOffset;
+                    const diagEndX = midX + Math.sign(dx) * diag;
+                    points.push({ x: midX, y: p1.y });
+                    points.push({ x: diagEndX, y: p2.y });
+                } else {
+                    const diag = absDx;
+                    const midY = p1.y + Math.sign(dy) * (absDy - diag) / 2 + channelOffset;
+                    const diagEndY = midY + Math.sign(dy) * diag;
+                    points.push({ x: p1.x, y: midY });
+                    points.push({ x: p2.x, y: diagEndY });
+                }
+
+                points.push({ x: p2.x, y: p2.y });
+
+                const isPower = /VCC|VDD|VIN|GND|12V|5V/i.test(net.netName || '');
+                state.traces.push({
+                    netName: net.netName || `NET_${idx + 1}`,
+                    layer,
+                    widthMm: isPower ? Math.max(state.traceWidthMm, 0.9) : state.traceWidthMm,
+                    points
+                });
+            });
+
+            updateHudStats();
+            drawPCB();
+            showToast(`Auto-Router selesai: ${state.traces.length} jalur PCB berhasil dirangkai!`);
+        }
+
+        // ============================================================================
+        // RENDER ENGINE CANVAS PCB (HIGH PRECISION)
+        // ============================================================================
+        function drawPCB() {
+            const container = document.getElementById('canvasContainer');
+            if (!container) return;
+            const rect = container.getBoundingClientRect();
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            ctx.save();
+            ctx.translate(state.panX, state.panY);
+            ctx.scale(state.zoom, state.zoom);
+
+            const bw = state.boardWidthMm * state.pxPerMm;
+            const bh = state.boardHeightMm * state.pxPerMm;
+
+            // 1. Substrat Papan PCB (FR-4 Hijau Tua / Hitam Matte)
+            ctx.save();
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+            ctx.shadowBlur = 24;
+            ctx.shadowOffsetY = 10;
+            ctx.fillStyle = state.viewMode === 'realistic' ? '#064e3b' : '#0b2920';
+            ctx.beginPath();
+            ctx.roundRect(0, 0, bw, bh, 8);
+            ctx.fill();
+            ctx.restore();
+
+            // Border tepi PCB
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, bw, bh, 8);
+            ctx.stroke();
+
+            // Lubang Baut Corner (Mounting Holes)
+            const holeOffsets = [
+                { x: 4, y: 4 },
+                { x: state.boardWidthMm - 4, y: 4 },
+                { x: 4, y: state.boardHeightMm - 4 },
+                { x: state.boardWidthMm - 4, y: state.boardHeightMm - 4 }
+            ];
+            holeOffsets.forEach(h => {
+                const hx = h.x * state.pxPerMm;
+                const hy = h.y * state.pxPerMm;
+                ctx.fillStyle = '#d97706';
+                ctx.beginPath();
+                ctx.arc(hx, hy, 2.2 * state.pxPerMm, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#070a10';
+                ctx.beginPath();
+                ctx.arc(hx, hy, 1.3 * state.pxPerMm, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Grid Titik 2.54mm (100 mil)
+            if (state.viewMode === 'design') {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+                for (let gx = 2.54; gx < state.boardWidthMm; gx += 2.54) {
+                    for (let gy = 2.54; gy < state.boardHeightMm; gy += 2.54) {
+                        ctx.fillRect(gx * state.pxPerMm - 0.6, gy * state.pxPerMm - 0.6, 1.2, 1.2);
+                    }
+                }
+            }
+
+            // 2. Bottom Copper Traces (Biru)
+            if (state.layers.bottomCopper) {
+                drawTracesOnLayer('bottomCopper', state.viewMode === 'realistic' ? '#15803d' : '#3b82f6');
+            }
+
+            // 3. Top Copper Traces (Merah)
+            if (state.layers.topCopper) {
+                drawTracesOnLayer('topCopper', state.viewMode === 'realistic' ? '#16a34a' : '#ef4444');
+            }
+
+            // 4. Wiring Ratsnest (Garis Panduan Skematik)
+            if (state.layers.ratsnest && state.viewMode === 'design') {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([4, 4]);
+                state.nets.forEach(net => {
+                    const cA = state.components.find(c => c.uid === net.from.compUid);
+                    const cB = state.components.find(c => c.uid === net.to.compUid);
+                    if (!cA || !cB) return;
+                    const pA = getAbsolutePinPos(cA, cA.pins.find(p => p.id === net.from.pinId) || cA.pins[0]);
+                    const pB = getAbsolutePinPos(cB, cB.pins.find(p => p.id === net.to.pinId) || cB.pins[0]);
+                    ctx.beginPath();
+                    ctx.moveTo(pA.x * state.pxPerMm, pA.y * state.pxPerMm);
+                    ctx.lineTo(pB.x * state.pxPerMm, pB.y * state.pxPerMm);
+                    ctx.stroke();
+                });
+                ctx.restore();
+            }
+
+            // 5. Komponen, Pads, dan Silkscreen
+            state.components.forEach(comp => drawComponent(comp));
+
+            ctx.restore();
+        }
+
+        function drawTracesOnLayer(layerName, strokeColor) {
+            ctx.save();
+            ctx.strokeStyle = strokeColor;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            state.traces.filter(t => t.layer === layerName).forEach(trace => {
+                if (trace.points.length < 2) return;
+                ctx.lineWidth = Math.max(1.8, trace.widthMm * state.pxPerMm);
+                ctx.beginPath();
+                trace.points.forEach((pt, idx) => {
+                    const px = pt.x * state.pxPerMm;
+                    const py = pt.y * state.pxPerMm;
+                    if (idx === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                });
+                ctx.stroke();
+            });
+            ctx.restore();
+        }
+
+        function drawComponent(comp) {
+            const cx = comp.x * state.pxPerMm;
+            const cy = comp.y * state.pxPerMm;
+            const w = comp.widthMm * state.pxPerMm;
+            const h = comp.heightMm * state.pxPerMm;
+            const isSelected = comp.uid === state.selectedCompUid;
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate((comp.rotation * Math.PI) / 180);
+
+            // Highlight seleksi
+            if (isSelected) {
+                ctx.strokeStyle = '#34d399';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([3, 3]);
+                ctx.strokeRect(-w / 2 - 5, -h / 2 - 5, w + 10, h + 10);
+                ctx.setLineDash([]);
+            }
+
+            // Gambar Body Komponen
+            ctx.fillStyle = comp.color;
+            ctx.strokeStyle = state.layers.silkscreen ? '#fbbf24' : 'rgba(255,255,255,0.25)';
+            ctx.lineWidth = 1.3;
+
+            if (comp.isCircle) {
+                ctx.beginPath();
+                ctx.arc(0, 0, w / 2, 0, Math.PI * 2);
+                ctx.fill();
+                if (state.layers.silkscreen) ctx.stroke();
+                // Tanda polaritas negatif pada elco
+                ctx.fillStyle = 'rgba(255,255,255,0.35)';
+                ctx.fillRect(w / 4, -h / 3, w / 6, (h * 2) / 3);
+            } else {
+                ctx.beginPath();
+                ctx.roundRect(-w / 2, -h / 2, w, h, 2);
+                ctx.fill();
+                if (state.layers.silkscreen) ctx.stroke();
+            }
+
+            // Gambar Pin / Pads Tembaga & Timah
+            comp.pins.forEach(pin => {
+                const px = pin.dx * state.pxPerMm;
+                const py = pin.dy * state.pxPerMm;
+                if (pin.type === 'smd') {
+                    ctx.fillStyle = state.viewMode === 'realistic' ? '#e2e8f0' : '#f43f5e';
+                    const pw = (pin.w || 0.8) * state.pxPerMm;
+                    const ph = (pin.h || 0.8) * state.pxPerMm;
+                    ctx.fillRect(px - pw / 2, py - ph / 2, pw, ph);
+                } else {
+                    const pr = (pin.r || 0.9) * state.pxPerMm;
+                    ctx.fillStyle = state.viewMode === 'realistic' ? '#cbd5e1' : '#f59e0b';
+                    ctx.beginPath();
+                    ctx.arc(px, py, pr, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Lubang bor THT
+                    ctx.fillStyle = '#070a10';
+                    ctx.beginPath();
+                    ctx.arc(px, py, pr * 0.45, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+
+            // Label Silkscreen (Designator & Nilai)
+            if (state.layers.silkscreen) {
+                ctx.fillStyle = '#fef3c7';
+                ctx.font = '600 9px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${comp.designator}`, 0, -h / 2 - 4);
+                if (state.zoom > 0.85) {
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '8px "Inter", sans-serif';
+                    ctx.fillText(`${comp.value}`, 0, h / 2 + 10);
+                }
+            }
+
+            ctx.restore();
+        }
+
+        // ============================================================================
+        // INTERAKSI MOUSE & TOUCH (DRAG KOMPONEN, PAN CANVAS, SELECT)
+        // ============================================================================
+        function screenToBoardMm(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const sx = clientX - rect.left;
+            const sy = clientY - rect.top;
+            return {
+                x: (sx - state.panX) / (state.pxPerMm * state.zoom),
+                y: (sy - state.panY) / (state.pxPerMm * state.zoom)
+            };
+        }
+
+        function findComponentAt(mmX, mmY) {
+            for (let i = state.components.length - 1; i >= 0; i--) {
+                const c = state.components[i];
+                const halfW = Math.max(c.widthMm, c.heightMm) / 2 + 2.5;
+                if (Math.abs(mmX - c.x) <= halfW && Math.abs(mmY - c.y) <= halfW) {
+                    return c;
+                }
+            }
+            return null;
+        }
+
+        function setupPointerEvents() {
+            canvas.addEventListener('pointerdown', (e) => {
+                const mm = screenToBoardMm(e.clientX, e.clientY);
+                const hit = findComponentAt(mm.x, mm.y);
+
+                // Mode menghubungkan kabel manual antar komponen
+                if (state.wiringFromCompUid && hit && hit.uid !== state.wiringFromCompUid) {
+                    const compA = state.components.find(c => c.uid === state.wiringFromCompUid);
+                    if (compA) {
+                        state.nets.push({
+                            from: { compUid: compA.uid, pinId: compA.pins[compA.pins.length - 1].id },
+                            to: { compUid: hit.uid, pinId: hit.pins[0].id },
+                            netName: `NET_${state.nets.length + 1}`
+                        });
+                        state.wiringFromCompUid = null;
+                        runAutoRouter();
+                        return;
+                    }
+                }
+
+                if (hit) {
+                    selectComponent(hit.uid);
+                    state.draggingComp = hit;
+                    state.dragOffsetMm = { x: mm.x - hit.x, y: mm.y - hit.y };
+                } else {
+                    selectComponent(null);
+                    state.isPanning = true;
+                    state.lastPointer = { x: e.clientX, y: e.clientY };
+                }
+                drawPCB();
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (state.draggingComp) {
+                    const mm = screenToBoardMm(e.clientX, e.clientY);
+                    const snap = 1.27; // Grid 50 mil
+                    const nx = Math.round((mm.x - state.dragOffsetMm.x) / snap) * snap;
+                    const ny = Math.round((mm.y - state.dragOffsetMm.y) / snap) * snap;
+                    state.draggingComp.x = Math.max(4, Math.min(state.boardWidthMm - 4, nx));
+                    state.draggingComp.y = Math.max(4, Math.min(state.boardHeightMm - 4, ny));
+                    drawPCB();
+                } else if (state.isPanning) {
+                    state.panX += e.clientX - state.lastPointer.x;
+                    state.panY += e.clientY - state.lastPointer.y;
+                    state.lastPointer = { x: e.clientX, y: e.clientY };
+                    drawPCB();
+                }
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (state.draggingComp) {
+                    state.draggingComp = null;
+                    runAutoRouter();
+                    updateBomUI();
+                }
+                state.isPanning = false;
+            });
+
+            canvas.addEventListener('dblclick', (e) => {
+                const mm = screenToBoardMm(e.clientX, e.clientY);
+                const hit = findComponentAt(mm.x, mm.y);
+                if (hit) {
+                    selectComponent(hit.uid);
+                    rotateSelected();
+                }
+            });
+
+            canvas.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                zoomCanvas(e.deltaY < 0 ? 1.12 : 0.88);
+            }, { passive: false });
+        }
+
+        // ============================================================================
+        // KONTROL TOOLBAR, LAYER, SIDEBAR & SELEKSI
+        // ============================================================================
+        function selectComponent(uid) {
+            state.selectedCompUid = uid;
+            updateSelectedToolbar();
+        }
+
+        function updateSelectedToolbar() {
+            const bar = document.getElementById('selectedToolbar');
+            const label = document.getElementById('selectedLabel');
+            const comp = state.components.find(c => c.uid === state.selectedCompUid);
+            if (comp) {
+                bar.classList.remove('hidden');
+                label.innerText = `${comp.designator} (${comp.widthMm}x${comp.heightMm}mm)`;
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        function rotateSelected() {
+            const comp = state.components.find(c => c.uid === state.selectedCompUid);
+            if (!comp) return;
+            comp.rotation = (comp.rotation + 90) % 360;
+            runAutoRouter();
+        }
+
+        function flipSelectedLayer() {
+            const comp = state.components.find(c => c.uid === state.selectedCompUid);
+            if (!comp) return;
+            comp.layer = comp.layer === 'top' ? 'bottom' : 'top';
+            showToast(`${comp.designator} dipindah ke sisi ${comp.layer.toUpperCase()}`);
+            drawPCB();
+        }
+
+        function startManualWire() {
+            if (!state.selectedCompUid) return;
+            state.wiringFromCompUid = state.selectedCompUid;
+            showToast('Klik/Tap komponen tujuan untuk menghubungkan jalur!');
+        }
+
+        function deleteSelected() {
+            if (!state.selectedCompUid) return;
+            const uid = state.selectedCompUid;
+            state.components = state.components.filter(c => c.uid !== uid);
+            state.nets = state.nets.filter(n => n.from.compUid !== uid && n.to.compUid !== uid);
+            state.selectedCompUid = null;
+            updateSelectedToolbar();
+            updateBomUI();
+            runAutoRouter();
+        }
+
+        function clearBoard() {
+            state.components = [];
+            state.nets = [];
+            state.traces = [];
+            state.selectedCompUid = null;
+            updateSelectedToolbar();
+            updateBomUI();
+            updateHudStats();
+            drawPCB();
+            showToast('Papan PCB dibersihkan.');
+        }
+
+        function toggleLayer(layerKey) {
+            state.layers[layerKey] = !state.layers[layerKey];
+            const btn = document.getElementById(`btn-${layerKey}`);
+            if (btn) {
+                btn.style.opacity = state.layers[layerKey] ? '1' : '0.4';
+            }
+            drawPCB();
+        }
+
+        function updateTraceWidth() {
+            state.traceWidthMm = parseFloat(document.getElementById('traceWidthSelect').value) || 0.5;
+            runAutoRouter();
+        }
+
+        function toggleViewMode() {
+            state.viewMode = state.viewMode === 'design' ? 'realistic' : 'design';
+            document.getElementById('viewModeText').innerText =
+                state.viewMode === 'design' ? 'Mode: Desain' : 'Mode: 3D/Real';
+            drawPCB();
+        }
+
+        function switchSidebarTab(tabName) {
+            ['components', 'templates', 'bom'].forEach(t => {
+                document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    btn.classList.add('border-emerald-500', 'text-emerald-400', 'bg-slate-800/40');
+                    btn.classList.remove('border-transparent', 'text-slate-400');
+                } else {
+                    btn.classList.remove('border-emerald-500', 'text-emerald-400', 'bg-slate-800/40');
+                    btn.classList.add('border-transparent', 'text-slate-400');
+                }
+            });
+        }
+
+        function updateBomUI() {
+            document.getElementById('compCountBadge').innerText = state.components.length;
+            const list = document.getElementById('activeBomList');
+            if (!list) return;
+            if (state.components.length === 0) {
+                list.innerHTML = `<div class="text-slate-500 text-center py-4">Belum ada komponen di papan PCB.</div>`;
+                return;
+            }
+            list.innerHTML = state.components.map(c => `
+                <div onclick="selectComponent('${c.uid}'); drawPCB();" class="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-750 border border-slate-700/80 flex items-center justify-between cursor-pointer">
+                    <div>
+                        <span class="font-mono font-bold text-emerald-400">${c.designator}</span>
+                        <span class="text-slate-200 ml-1">${c.name}</span>
+                        <div class="text-[10px] text-slate-400">${c.value} • ${c.widthMm}x${c.heightMm}mm (${c.mount})</div>
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400">${c.x.toFixed(0)},${c.y.toFixed(0)}</span>
+                </div>
+            `).join('');
+            updateHudStats();
+        }
+
+        function updateHudStats() {
+            const sizeEl = document.getElementById('hudBoardSize');
+            const netEl = document.getElementById('hudNetCount');
+            if (sizeEl) sizeEl.innerText = `${state.boardWidthMm} x ${state.boardHeightMm} mm`;
+            if (netEl) netEl.innerText = `${state.traces.length}/${state.nets.length} Routed`;
+        }
+
         // ============================================================================
         // AI SCHEMATIC PHOTO CONVERTER (GEMINI VISION + OFFLINE COMPUTER VISION)
         // ============================================================================
         function openUploadModal() {
             document.getElementById('uploadModal').classList.remove('hidden');
-            const savedKey = localStorage.getItem('pcb_gemini_api_key');
-            if (savedKey) document.getElementById('userGeminiApiKey').value = savedKey;
+            try {
+                const savedKey = localStorage.getItem('pcb_gemini_api_key');
+                if (savedKey) document.getElementById('userGeminiApiKey').value = savedKey;
+            } catch (e) {}
         }
 
         function closeUploadModal() {
@@ -583,14 +1435,13 @@
             const userKeyInput = document.getElementById('userGeminiApiKey').value.trim();
 
             if (userKeyInput) {
-                localStorage.setItem('pcb_gemini_api_key', userKeyInput);
+                try { localStorage.setItem('pcb_gemini_api_key', userKeyInput); } catch (e) {}
             }
 
             scanner.classList.remove('hidden');
             statusBox.classList.remove('hidden');
             btn.disabled = true;
 
-            // Jika user memilih mode Offline CV langsung atau tidak ada API key saat di luar sandbox
             const activeApiKey = userKeyInput || apiKey;
 
             if (engineMode === 'local') {
@@ -694,8 +1545,6 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
 
         /**
          * MESIN COMPUTER VISION LOKAL (IMAGE-TO-PCB PIXEL TRACER)
-         * Membaca gambar skematik secara langsung di browser (tanpa internet/API key),
-         * mendeteksi kepadatan garis wiring pada grid, lalu memetakan komponen & jalur PCB.
          */
         async function runLocalComputerVisionConverter() {
             return new Promise((resolve) => {
@@ -711,7 +1560,6 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
                 const imgData = oCtx.getImageData(0, 0, W, H).data;
                 const techPref = document.getElementById('techPreference').value;
 
-                // Deteksi piksel gelap (garis wiring & simbol komponen) pada grid 8x5
                 const cols = 8;
                 const rows = 5;
                 const cellW = Math.floor(W / cols);
@@ -729,7 +1577,6 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
                             }
                         }
                         const density = darkPixels / (cellW * cellH);
-                        // Sel dengan kepadatan garis/simbol sedang (bukan kosong putih & bukan blok solid)
                         if (density > 0.04 && density < 0.65) {
                             activeCells.push({ c, r, density });
                         }
@@ -742,30 +1589,26 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
                 state.boardWidthMm = 95;
                 state.boardHeightMm = 65;
 
-                // Pilih pool komponen sesuai preferensi (Campuran, SMD, atau THT)
                 const mixedPool = ['cap_0805', 'res_tht', 'sot23', 'inductor_coil', 'trimpot_vr', 'elco_large', 'tblock2', 'res_0603'];
                 const smdPool = ['res_0603', 'cap_0805', 'sot23', 'led_0805', 'mcu_qfp'];
                 const thtPool = ['res_tht', 'elco_large', 'inductor_coil', 'trimpot_vr', 'tblock2', 'dip8'];
                 const pool = techPref === 'smd' ? smdPool : (techPref === 'tht' ? thtPool : mixedPool);
 
-                // Ambil maksimal 12 titik simpul komponen terpadat dari hasil scan gambar
                 activeCells.sort((a, b) => b.density - a.density);
                 const selectedNodes = activeCells.slice(0, 12);
 
                 if (selectedNodes.length < 4) {
-                    // Fallback jika gambar sangat tipis/terang
-                    loadPresetCircuit('psu5v');
+                    loadPresetCircuit('rfbooster');
                     resolve();
                     return;
                 }
 
                 selectedNodes.forEach((node, idx) => {
-                    // Tentukan jenis komponen berdasarkan posisi di skematik (tepi = konektor/elco, tengah = transistor/resistor/koil)
                     let catId = pool[idx % pool.length];
                     if (node.c === 0 || node.c === cols - 1) {
                         catId = techPref === 'smd' ? 'cap_0805' : (node.r <= 1 ? 'tblock2' : 'elco_large');
                     } else if (node.r === 2 && (node.c === 3 || node.c === 4)) {
-                        catId = 'sot23'; // Transistor penguat di tengah skematik
+                        catId = 'sot23';
                     } else if (node.r >= 3 && node.c === 4) {
                         catId = techPref === 'smd' ? 'res_0603' : 'trimpot_vr';
                     } else if (node.r >= 3 && node.c <= 2) {
@@ -782,7 +1625,6 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
                     });
                 });
 
-                // Hubungkan wiring antar komponen terdekat (Minimum Spanning Tree / Nearest Neighbor) + jalur Rail VCC/GND
                 for (let i = 0; i < state.components.length - 1; i++) {
                     const cA = state.components[i];
                     let nearestIdx = i + 1;
@@ -879,7 +1721,6 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
             document.getElementById('exportModal').classList.add('hidden');
         }
 
-        // 1. EXPORT KE PDF (Skala 1:1 Siap Cetak Sablon/Transfer PCB + BOM)
         function exportToPDF() {
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
@@ -892,13 +1733,11 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
             doc.setTextColor(80, 80, 80);
             doc.text(`Dimensi Papan PCB: ${state.boardWidthMm} mm x ${state.boardHeightMm} mm | Total Komponen: ${state.components.length} | Jalur: ${state.traces.length}`, 14, 25);
 
-            // Tangkap gambar canvas
             const imgData = canvas.toDataURL('image/png', 1.0);
             const imgW = 180;
             const imgH = (canvas.height / canvas.width) * imgW;
             doc.addImage(imgData, 'PNG', 14, 30, imgW, Math.min(imgH, 110));
 
-            // Tabel Daftar Komponen & Ukuran
             let startY = 35 + Math.min(imgH, 110);
             doc.setFontSize(12);
             doc.setTextColor(0, 0, 0);
@@ -916,7 +1755,7 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
             doc.text('Posisi X,Y', 168, startY);
 
             startY += 6;
-            state.components.forEach((c, idx) => {
+            state.components.forEach((c) => {
                 if (startY > 275) {
                     doc.addPage();
                     startY = 20;
@@ -935,7 +1774,6 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
             showToast('File PDF PCB berhasil diunduh!');
         }
 
-        // 2. EXPORT KE EXCEL (.XLSX)
         function exportToExcel() {
             const bomRows = state.components.map((c, i) => ({
                 'No': i + 1,
@@ -971,7 +1809,6 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
             showToast('File Excel (.xlsx) berhasil diunduh!');
         }
 
-        // 3. EXPORT KE WORD (.DOC)
         function exportToWord() {
             const imgData = canvas.toDataURL('image/png');
             let rowsHtml = state.components.map(c => `
@@ -1024,7 +1861,6 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
             showToast('Dokumen Word (.doc) berhasil diunduh!');
         }
 
-        // 4. EXPORT PNG HD
         function exportToPNG() {
             const link = document.createElement('a');
             link.download = 'PCB-Layer-HD.png';
@@ -1034,7 +1870,6 @@ Kembalikan JSON terstruktur berisi ukuran papan PCB yang disarankan (boardWidthM
             showToast('Gambar PNG HD berhasil diunduh!');
         }
 
-        // 5. EXPORT GERBER (.GBR) STANDAR MANUFAKTUR
         function exportToGerberSim() {
             let gbr = `G04 PCB Auto-Router Studio Pro Gerber RS-274X*\n%FSLAX35Y35*%\n%MOMM*%\n%ADD10C,0.50000*%\nD10*\n`;
             state.traces.forEach(t => {
